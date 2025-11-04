@@ -1,0 +1,8 @@
+GPT Dataset
+
+Data prefix /home/linyujie/PaddleNLP/data/split_data/data_01/data
+Dataset name test
+Number of samples 81
+Sequence length 512
+Random seed 42
+Split 949,50,1

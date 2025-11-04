@@ -1,0 +1,120 @@
+export PADDLE_XCCL_BACKEND=iluvatar_gpu
+export ILUVATAR_GPU_VISIBLE_DEVICES=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+python -u -m paddle.distributed.launch --devices "3,4,5,6,7,8,9,10" run_pretrain.py ./config/baichuan/pretrain_argument.json
+python -u -m paddle.distributed.launch --devices "4,5,6,7,8,9,10,11,12,13,14,15" run_pretrain.py ./config/baichuan/pretrain_argument.json
+python -u -m paddle.distributed.launch --devices "4" run_pretrain.py ./config/baichuan/pretrain_argument.json
+
+python -u -m paddle.distributed.launch --devices "4,5,6,7,8,9,10,11,12,13,14,15" --log_dir ./mylogs/postpretrain_log run_pretrain.py ./config/baichuan/postpretrain_argument.json
+python -u -m paddle.distributed.launch --devices "1,2,3,5,6,7,9,10,11,13,14,15" --log_dir ./mylogs/postpretrain_log run_pretrain.py ./config/baichuan/postpretrain_argument.json
+python -u -m paddle.distributed.launch --devices "1,2,3,5,6,7,9,10,11,13,14,15" --log_dir ./mylogs/postpretrain_log_13b run_pretrain.py ./config/baichuan/postpretrain_argument.json
+postpretrain配置文件，7b是2828，2048；13b是1414，512
+
+python -u -m paddle.distributed.launch --devices "1,2,3,5,6,7,9,10,11,13,14,15" --log_dir ./mylogs/split_pretrain_log split_runpretrain.py ./config/baichuan/pretrain_argument.json
+split:
+python -u -m paddle.distributed.launch --devices "4,5,6,7,8,9,10,11,12,13,14,15" --log_dir ./mylogs/split_pretrain_log split_runpretrain.py ./config/baichuan/pretrain7b_argument.json
+python -u -m paddle.distributed.launch --devices "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15" --log_dir ./mylogs/split_pretrain_log_13b split_runpretrain.py ./config/baichuan/pretrain13b_argument.json
+pretrain配置文件，7b是1414，413，512；13b是1414，218，512
+
+python run_finetune.py ./config/baichuan/lora_argument.json
+python  -u  -m paddle.distributed.launch --gpus "2,3"  run_finetune.py ./config/baichuan/lora_argument.json
+python -u -m paddle.distributed.launch --gpus "0,1,2,3" --log_dir ./mylogs/lora_run2 run_finetune.py ./config/baichuan/lora_argument.json
+
+python merge_tp_and_pp_params.py --model_name_or_path /home/linyujie/PaddleNLP/checkpoint-10000 --device "cpu" --pipeline_parallel_degree 1 --tensor_parallel_degree 4
+python datatrans.py /home/linyujie/PaddleNLP/checkpoint-10000
+
+python split_dataset.py \
+  --bin_file /home/linyujie/PaddleNLP/data/data/pre_data.bin \
+  --idx_file /home/linyujie/PaddleNLP/data/data/pre_data.idx \
+  --output_dir /home/linyujie/data_dir/pile-uncopyrighted/split \
+  --num_parts 100 \
+  --samples_per_part 500
+
+
+（1）
+跑通配置：
+{
+    "model_name_or_path": "baichuan-inc/Baichuan-7B",
+    "tokenizer_name_or_path": "baichuan-inc/Baichuan-7B",
+    "input_dir": "/home/linyujie/PaddleNLP/data/data",
+    "output_dir": "/data/linyujie/PaddleNLP/checkpoints/pretrain_ckpts",
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "per_device_eval_batch_size": 2,
+
+    "tensor_parallel_degree": 4,
+    "pipeline_parallel_degree": 1, 
+    "sharding_parallel_degree": 3, 
+
+    "sharding": "stage1",
+    "virtual_pp_degree": 1,
+
+    "sequence_parallel": 1,   
+    "use_flash_attention": true,
+    "use_fused_rms_norm": false,
+    "use_fused_rope": false,
+    "max_seq_length": 4096,
+    "learning_rate": 3e-05,
+    "min_learning_rate": 3e-06,
+    "warmup_steps": 30,
+    "logging_steps": 1,
+    "max_steps": 10000,
+    "save_steps": 5000,
+    "eval_steps": 1000,
+    "weight_decay": 0.01,
+    "bf16": true,
+    "fp16_opt_level": "O2",
+    "warmup_ratio": 0.01,
+    "max_grad_norm": 1.0,
+    "dataloader_num_workers": 1,
+    "continue_training": 1,
+    "do_train": true,
+    "do_eval": true,
+    "do_predict": true,
+    "disable_tqdm": true,
+    "recompute": false,
+    "distributed_dataloader": 1,
+    "recompute_granularity": "full",
+    "unified_checkpoint": true,
+    "save_total_limit": 2
+  }
+问题：
+训练速度慢：数据加载进程数dataloader_num_workers改成CPU core数量的1/2=16
+总step设置太小（10000），
+
+
+(2){
+    "model_name_or_path": "baichuan-inc/Baichuan-7B",
+    "dataset_name_or_path": "/home/linyujie/data_dir/bellegroup/lora_split",
+    "output_dir": "/data/linyujie/PaddleNLP/checkpoints/lora_ckpts",
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "per_device_eval_batch_size": 1,
+    "eval_accumulation_steps":2,
+    "num_train_epochs": 1,
+    "learning_rate": 5e-05,
+    "warmup_steps": 30,
+    "logging_steps": 1,
+    "evaluation_strategy": "epoch",
+    "save_strategy": "epoch",
+    "src_length": 1024,
+    "max_length": 2048,
+    "fp16": true,
+    "fp16_opt_level": "O2",
+    "scale_loss": 1024.0,
+    "do_train": true,
+    "do_eval": true,
+    "disable_tqdm": true,
+    "load_best_model_at_end": true,
+    "eval_with_do_generation": false,
+    "metric_for_best_model": "accuracy",
+    "recompute": false,
+    "save_total_limit": 1,
+    "tensor_parallel_degree": 2,
+    "pipeline_parallel_degree": 1,
+    "sharding_parallel_degree": 1,
+    "sharding": "stage1",
+    "lora": true,
+    "zero_padding": false,
+    "unified_checkpoint": false,
+    "use_flash_attention": false
+  }

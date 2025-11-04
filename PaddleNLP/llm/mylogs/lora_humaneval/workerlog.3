@@ -1,0 +1,889 @@
+I0928 12:24:00.798676 3674366 init.cc:238] ENV [CUSTOM_DEVICE_ROOT]=/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device
+I0928 12:24:00.798718 3674366 init.cc:146] Try loading custom device libs from: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 12:24:00.923729 3674366 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so
+I0928 12:24:00.923751 3674366 custom_device_load.cc:58] Skipped lib [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so]: no custom engine Plugin symbol in this lib.
+I0928 12:24:00.928087 3674366 custom_kernel.cc:68] Succeed in loading 314 custom kernel(s) from loaded lib(s), will be used like native ones.
+I0928 12:24:00.928292 3674366 init.cc:158] Finished in LoadCustomDevice with libs_path: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 12:24:00.928314 3674366 init.cc:244] CustomDevice: iluvatar_gpu, visible devices count: 1
+/usr/local/corex-4.3.0.20250616/lib64/python3/dist-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[33m[2025-09-28 12:24:03,199] [ WARNING][0m - sharding_parallel_degree=1 means no sharding, please set sharding to empty![0m
+[2025-09-28 12:24:03,200] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+I0928 12:24:03.201529 3674366 tcp_utils.cc:111] Retry to connect to 10.1.114.10:36896 while the server is not yet listening.
+I0928 12:24:06.201727 3674366 tcp_utils.cc:134] Successfully connected to 10.1.114.10:36896
+[2025-09-28 12:24:06,220] [    INFO] topology.py:525 - Total 4 pipe comm group(s) create successfully!
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/communication/group.py:145: UserWarning: Current global rank 3 is not in group _default_pg13
+  warnings.warn(
+[2025-09-28 12:24:06,226] [    INFO] topology.py:525 - Total 4 data comm group(s) create successfully!
+[2025-09-28 12:24:06,226] [    INFO] topology.py:525 - Total 1 model comm group(s) create successfully!
+[2025-09-28 12:24:06,226] [    INFO] topology.py:525 - Total 4 sharding comm group(s) create successfully!
+[2025-09-28 12:24:06,226] [    INFO] topology.py:439 - HybridParallelInfo: rank_id: 3, mp_degree: 4, sharding_degree: 1, pp_degree: 1, dp_degree: 1, sep_degree: 1, mp_group: [0, 1, 2, 3],  sharding_group: [3], pp_group: [3], dp_group: [3], sep:group: None, check/clip group: [0, 1, 2, 3]
+[32m[2025-09-28 12:24:06,228] [    INFO][0m -     +==============================================================================+
+    |                                                                              |
+    |                         DistributedStrategy Overview                         |
+    |                                                                              |
+    +==============================================================================+
+    |                        a_sync=True <-> a_sync_configs                        |
+    +------------------------------------------------------------------------------+
+    |                               k_steps                    -1                  |
+    |                     max_merge_var_num                    1                   |
+    |                       send_queue_size                    16                  |
+    |               independent_recv_thread                  False                 |
+    |         min_send_grad_num_before_recv                    1                   |
+    |                      thread_pool_size                    1                   |
+    |                       send_wait_times                    1                   |
+    |               runtime_split_send_recv                  False                 |
+    |                        launch_barrier                   True                 |
+    |             heter_worker_device_guard                   cpu                  |
+    |                        lr_decay_steps                    10                  |
+    |                            use_ps_gpu                    0                   |
+    |                         use_gpu_graph                    0                   |
+    +==============================================================================+
+    |                    Environment Flags, Communication Flags                    |
+    +------------------------------------------------------------------------------+
+    |                                  mode                    1                   |
+    |                               elastic                  False                 |
+    |                                  auto                  False                 |
+    |                   sync_nccl_allreduce                   True                 |
+    |                         nccl_comm_num                    1                   |
+    |            use_hierarchical_allreduce                  False                 |
+    |   hierarchical_allreduce_inter_nranks                    1                   |
+    |                       sync_batch_norm                  False                 |
+    |                   fuse_all_reduce_ops                   True                 |
+    |                  fuse_grad_size_in_MB                    32                  |
+    |              fuse_grad_size_in_TFLOPS                   50.0                 |
+    |               cudnn_exhaustive_search                  False                 |
+    |             conv_workspace_size_limit                   512                  |
+    |    cudnn_batchnorm_spatial_persistent                  False                 |
+    |                        fp16_allreduce                  False                 |
+    |               last_comm_group_size_MB                   1.0                  |
+    |                find_unused_parameters                  False                 |
+    |            without_graph_optimization                   True                 |
+    |                 fuse_grad_size_in_num                    8                   |
+    |                 calc_comm_same_stream                  False                 |
+    |                                   asp                  False                 |
+    |                       fuse_grad_merge                  False                 |
+    |                             semi_auto                  False                 |
+    |                            adam_d2sum                  False                 |
+    |                           auto_search                  False                 |
+    |                        heter_ccl_mode                  False                 |
+    |                         is_fl_ps_mode                  False                 |
+    |                      with_coordinator                  False                 |
+    |                            split_data                   True                 |
+    |                  downpour_table_param                    []                  |
+    |                       fs_client_param                                        |
+    +==============================================================================+
+    |                                Build Strategy                                |
+    +------------------------------------------------------------------------------+
+    |              fuse_elewise_add_act_ops                  False                 |
+    |                       fuse_bn_act_ops                  False                 |
+    |              fuse_relu_depthwise_conv                  False                 |
+    |                    fuse_broadcast_ops                  False                 |
+    |                fuse_all_optimizer_ops                  False                 |
+    |                        enable_inplace                  False                 |
+    |     enable_backward_optimizer_op_deps                   True                 |
+    |                 cache_runtime_context                  False                 |
+    |                   fuse_bn_add_act_ops                   True                 |
+    |                    enable_auto_fusion                  False                 |
+    |                          enable_addto                  False                 |
+    |              allow_cuda_graph_capture                  False                 |
+    |                       reduce_strategy                    0                   |
+    |                    fuse_gemm_epilogue                  False                 |
+    |                   debug_graphviz_path                                        |
+    |                       fused_attention                  False                 |
+    |                     fused_feedforward                  False                 |
+    |            fuse_dot_product_attention                  False                 |
+    |                          fuse_resunit                  False                 |
+    +==============================================================================+
+[0m
+[32m[2025-09-28 12:24:06,228] [    INFO][0m - The default value for the training argument `--report_to` will change in v5 (from all installed integrations to none). In v5, you will need to use `--report_to all` to get the same behavior as now. You should start updating your code and make this info disappear :-).[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m -      Model Configuration Arguments      [0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - aistudio_repo_id              : None[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - aistudio_repo_license         : Apache License 2.0[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - aistudio_repo_private         : True[0m
+[35m[2025-09-28 12:24:06,228] [   DEBUG][0m - aistudio_token                : None[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - attention_probs_dropout_prob  : 0.1[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - continue_training             : True[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - flash_mask                    : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - from_aistudio                 : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - fuse_attention_ffn            : None[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - fuse_attention_qkv            : None[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - hidden_dropout_prob           : 0.1[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lokr                          : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lokr_dim                      : 8[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lokr_path                     : None[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lora                          : True[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lora_path                     : None[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lora_plus_scale               : 1.0[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lora_rank                     : 8[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - lora_use_mixer                : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - model_name_or_path            : baichuan-inc/Baichuan-7B[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - neftune                       : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - neftune_noise_alpha           : 5.0[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - num_prefix_tokens             : 128[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - pissa                         : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - prefix_path                   : None[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - prefix_tuning                 : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - reft                          : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - rope_scaling_factor           : 1.0[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - rslora                        : False[0m
+[35m[2025-09-28 12:24:06,229] [   DEBUG][0m - save_to_aistudio              : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - strategy_name                 : None[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - strategy_type                 : None[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - tokenizer_name_or_path        : None[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - use_fast_layer_norm           : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - use_long_sequence_strategies  : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - use_mora                      : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - use_quick_lora                : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - vera                          : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - vera_rank                     : 8[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - weight_blocksize              : 64[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - weight_double_quant           : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - weight_double_quant_block_size: 256[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - weight_quantize_algo          : None[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - [0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m -       Data Configuration Arguments      [0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - autoregressive                : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - chat_template                 : None[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - dataset_name_or_path          : /home/linyujie/data_dir/human_eval/lora_train[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - eval_with_do_generation       : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - greedy_zero_padding           : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - lazy                          : False[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - max_length                    : 2048[0m
+[35m[2025-09-28 12:24:06,230] [   DEBUG][0m - pad_to_max_length             : False[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - pad_to_multiple_of            : None[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - save_generation_output        : False[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - src_length                    : 1024[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - task_name                     : None[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - use_pose_convert              : False[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - zero_padding                  : False[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - [0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m -    Generation Configuration Arguments   [0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - top_k                         : 1[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - top_p                         : 1.0[0m
+[35m[2025-09-28 12:24:06,231] [   DEBUG][0m - [0m
+[32m[2025-09-28 12:24:06,233] [    INFO][0m - The global seed is set to 42, local seed is set to 49 and random seed is set to 42.[0m
+[33m[2025-09-28 12:24:06,233] [ WARNING][0m - Process rank: 3, device: iluvatar_gpu, world_size: 4, distributed training: True, 16-bits training: True[0m
+[32m[2025-09-28 12:24:06,233] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/config.json[0m
+[32m[2025-09-28 12:24:06,235] [    INFO][0m - Final model config: LlamaConfig {
+  "alibi": false,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "bos_token_id": 1,
+  "dpo_config": null,
+  "dtype": "float16",
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "immediate_clear_past_key_value": false,
+  "initializer_range": 0.02,
+  "intermediate_size": 11008,
+  "long_sequence_init_args": {},
+  "long_sequence_strategy_name": null,
+  "long_sequence_strategy_type": null,
+  "max_position_embeddings": 4096,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 32,
+  "pad_token_id": 0,
+  "paddlenlp_version": "3.0.0b4",
+  "refined_recompute": {},
+  "rms_norm_eps": 1e-06,
+  "rope_scaling_factor": 1.0,
+  "rope_scaling_type": null,
+  "rope_theta": 10000.0,
+  "seq_length": 2048,
+  "tensor_parallel_degree": 4,
+  "tensor_parallel_output": false,
+  "tensor_parallel_rank": 3,
+  "tie_word_embeddings": false,
+  "use_fast_layer_norm": false,
+  "use_flash_attention_for_generation": false,
+  "use_last_token_for_generation": false,
+  "use_long_sequence_strategies": false,
+  "vocab_size": 64000
+}
+[0m
+[32m[2025-09-28 12:24:06,235] [    INFO][0m - Creating model[0m
+[32m[2025-09-28 12:24:06,235] [    INFO][0m - We are using <class 'paddlenlp.transformers.llama.modeling.LlamaForCausalLM'> to load 'baichuan-inc/Baichuan-7B'.[0m
+[32m[2025-09-28 12:24:06,236] [    INFO][0m - Loading weights file from cache at /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/model_state.pdparams[0m
+[32m[2025-09-28 12:26:15,268] [    INFO][0m - Starting to convert orignal state_dict to tensor parallel state_dict.[0m
+[32m[2025-09-28 12:26:42,051] [    INFO][0m - Loaded weights file from disk, setting weights to model.[0m
+[32m[2025-09-28 12:26:49,354] [    INFO][0m - All model checkpoint weights were used when initializing LlamaForCausalLM.
+[0m
+[32m[2025-09-28 12:26:49,354] [    INFO][0m - All the weights of LlamaForCausalLM were initialized from the model checkpoint at baichuan-inc/Baichuan-7B.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use LlamaForCausalLM for predictions without further training.[0m
+[32m[2025-09-28 12:26:49,356] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/generation_config.json[0m
+[32m[2025-09-28 12:26:49,654] [    INFO][0m - load train[0m
+正在读取文件: /home/linyujie/data_dir/human_eval/lora_train/train.json
+文件 /home/linyujie/data_dir/human_eval/lora_train/train.json 共加载 164 条数据
+文件 /home/linyujie/data_dir/human_eval/lora_train/train.json 示例数据: {'src': '请完成如下函数实现：\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    """ Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    """\n', 'tgt': 'for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False'}
+[32m[2025-09-28 12:26:49,656] [    INFO][0m - load eval[0m
+[32m[2025-09-28 12:26:49,656] [    INFO][0m - load test[0m
+[32m[2025-09-28 12:26:49,656] [    INFO][0m - Trans the dataset text into token ids, please wait for a moment.[0m
+[32m[2025-09-28 12:26:49,851] [    INFO][0m - Mark only lora and trainable_module as trainable.[0m
+[35m[2025-09-28 12:26:49,860] [   DEBUG][0m - Frozen parameters: 1.75e+09 || Trainable parameters:1.05e+07 || Total parameters:1.76e+09|| Trainable:0.60%[0m
+[35m[2025-09-28 12:26:49,860] [   DEBUG][0m - 3: waiting for the main local process to perform work[0m
+[32m[2025-09-28 12:26:53,270] [    INFO][0m - The global seed is set to 42, local seed is set to 49 and random seed is set to 42.[0m
+[32m[2025-09-28 12:26:53,298] [    INFO][0m - Using half precision[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m -     Training Configuration Arguments    [0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - _no_sync_in_gradient_accumulation: True[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - adam_beta1                    : 0.9[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - adam_beta2                    : 0.999[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - adam_epsilon                  : 1e-08[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - amp_custom_black_list         : None[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - amp_custom_white_list         : None[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - amp_master_grad               : False[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - auto_parallel_resume_form_hybrid_parallel: False[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - autotuner_benchmark           : False[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - benchmark                     : False[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - bf16                          : False[0m
+[35m[2025-09-28 12:26:53,307] [   DEBUG][0m - bf16_full_eval                : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - ckpt_quant_stage              : O0[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - context_parallel_degree       : 1[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - count_trained_tokens          : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - current_device                : iluvatar_gpu:7[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - data_parallel_config          : [0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - data_parallel_degree          : 1[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - data_parallel_rank            : 0[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataloader_drop_last          : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataloader_num_workers        : 0[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataset_batch_size            : 1000[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataset_kwargs                : {}[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataset_num_proc              : None[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataset_rank                  : 0[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataset_text_field            : text[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - dataset_world_size            : 1[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - ddp_find_unused_parameters    : None[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - decay_steps                   : 0[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - device                        : iluvatar_gpu[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - disable_tqdm                  : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - distributed_dataloader        : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - do_eval                       : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - do_export                     : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - do_predict                    : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - do_train                      : True[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - enable_auto_parallel          : False[0m
+[35m[2025-09-28 12:26:53,308] [   DEBUG][0m - eval_accumulation_steps       : 4[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - eval_batch_size               : 1[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - eval_packing                  : None[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - eval_steps                    : None[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - evaluation_strategy           : IntervalStrategy.NO[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - expert_max_capacity           : 4294967296[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - expert_min_capacity           : 1[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - expert_parallel_degree        : 1[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - expert_tensor_parallel_degree : 1[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - flatten_param_grads           : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - force_reshard_pp              : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - fp16                          : True[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - fp16_full_eval                : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - fp16_opt_level                : O2[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - fuse_sequence_parallel_allreduce: False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - gradient_accumulation_steps   : 4[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - greater_is_better             : True[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - hybrid_parallel_topo_order    : pp_first[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - ignore_data_skip              : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - ignore_load_lr_and_optim      : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - ignore_save_lr_and_optim      : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - label_names                   : None[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - lazy_data_processing          : True[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - learning_rate                 : 5e-05[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - load_best_model_at_end        : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - load_sharded_model            : False[0m
+[35m[2025-09-28 12:26:53,309] [   DEBUG][0m - local_process_index           : 3[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - local_rank                    : 3[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - log_level                     : -1[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - log_level_replica             : -1[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - log_on_each_node              : True[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - logging_dir                   : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval/runs/Sep28_12-24-03_TG150-worker10[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - logging_first_step            : False[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - logging_steps                 : 1[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - logging_strategy              : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - logical_process_index         : 3[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - lr_end                        : 1e-07[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - lr_scheduler_type             : SchedulerType.LINEAR[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - max_evaluate_steps            : -1[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - max_grad_norm                 : 1.0[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - max_seq_length                : 2048[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - max_steps                     : -1[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - metric_for_best_model         : accuracy[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - metrics_output_path           : None[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - minimum_eval_times            : None[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - model_init_kwargs             : None[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - no_cuda                       : False[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - no_recompute_layers           : None[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - num_cycles                    : 0.5[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - num_train_epochs              : 1.0[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - offload_optim                 : False[0m
+[35m[2025-09-28 12:26:53,310] [   DEBUG][0m - offload_recompute_inputs      : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - optim                         : OptimizerNames.ADAMW[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - optimizer_name_suffix         : tp03[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - ordered_save_group_size       : 0[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - output_dir                    : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - output_signal_dir             : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - overwrite_output_dir          : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pad_token_id                  : 0[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - past_index                    : -1[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pdc_download_ckpt             : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pdc_download_timeout          : 300[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - per_device_eval_batch_size    : 1[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - per_device_train_batch_size   : 1[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pipeline_parallel_config      : [0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pipeline_parallel_degree      : 1[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pipeline_parallel_rank        : 0[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - power                         : 1.0[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - pp_recompute_interval         : 1[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - prediction_loss_only          : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - process_index                 : 3[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - recompute                     : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - recompute_granularity         : full[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - recompute_use_reentrant       : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - refined_recompute             : {}[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - release_grads                 : False[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - remove_unused_columns         : True[0m
+[35m[2025-09-28 12:26:53,311] [   DEBUG][0m - report_to                     : ['visualdl'][0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - resume_from_checkpoint        : None[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - run_name                      : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - save_on_each_node             : False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - save_sharded_model            : False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - save_sharding_stage1_model_include_freeze_params: False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - save_steps                    : 57[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - save_strategy                 : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - save_total_limit              : 10[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - scale_loss                    : 512.0[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - seed                          : 42[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sep_parallel_degree           : 1[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sequence_parallel             : False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sequence_parallel_config      : [0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding                      : [][0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding_comm_buffer_size_MB  : -1[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding_degree               : -1[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding_parallel_config      : [0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding_parallel_degree      : 1[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding_parallel_mesh_dimension: dp[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - sharding_parallel_rank        : 0[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - should_load_dataset           : True[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - should_load_sharding_stage1_model: False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - should_log                    : False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - should_save                   : False[0m
+[35m[2025-09-28 12:26:53,312] [   DEBUG][0m - should_save_model_state       : True[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - should_save_model_with_tensor_fusion: False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - should_save_sharding_stage1_model: False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - skip_data_intervals           : None[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - skip_memory_metrics           : True[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - skip_profile_timer            : True[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - split_inputs_sequence_dim     : True[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - ssa_group_size_ratio          : 0.25[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - tensor_parallel_config        : [0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - tensor_parallel_degree        : 4[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - tensor_parallel_output        : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - tensor_parallel_rank          : 3[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - to_static                     : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - train_batch_size              : 1[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - unified_checkpoint            : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - unified_checkpoint_config     : [0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_async_save                : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_expert_parallel           : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_flash_attention           : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_fused_dropout_add         : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_fused_linear              : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_fused_linear_cross_entropy: False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_fused_rms_norm            : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_fused_rope                : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_hybrid_parallel           : True[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - use_ssa                       : False[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - virtual_pp_degree             : 1[0m
+[35m[2025-09-28 12:26:53,313] [   DEBUG][0m - wandb_api_key                 : None[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - wandb_http_proxy              : None[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - warmup_ratio                  : 0.0[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - warmup_steps                  : 30[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - weight_decay                  : 0.0[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - weight_name_suffix            : tp03[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - world_size                    : 4[0m
+[35m[2025-09-28 12:26:53,314] [   DEBUG][0m - [0m
+[32m[2025-09-28 12:26:53,315] [    INFO][0m - Starting training from resume_from_checkpoint : None[0m
+[2025-09-28 12:26:53,319] [    INFO] tensor_parallel.py:34 - start broadcast mp parameters
+[2025-09-28 12:26:53,424] [    INFO] tensor_parallel.py:57 - mp's parameters is ready
+[2025-09-28 12:26:53,425] [ WARNING] hybrid_parallel_optimizer.py:327 - While using ClipGradByGlobalNorm in TensorParallel, PipelineParallel or Sharding, the grad clip of original optimizer will be changed.
+[32m[2025-09-28 12:26:53,425] [    INFO][0m - [timelog] checkpoint loading time: 0.00s (2025-09-28 12:26:53) [0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m - ***** Running training *****[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Num examples = 164[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Num Epochs = 1[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Instantaneous batch size per device = 1[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Total train batch size (w. parallel, distributed & accumulation) = 4[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Gradient Accumulation steps = 4[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Total optimization steps = 41[0m
+[32m[2025-09-28 12:26:53,425] [    INFO][0m -   Total num train samples = 164[0m
+[35m[2025-09-28 12:26:53,428] [   DEBUG][0m -   Number of trainable parameters = 10,502,144 (per device)[0m
+[35m[2025-09-28 12:26:53,431] [   DEBUG][0m -   Number of trainable parameters = 42,008,576 (all devices, roughly)[0m
+W0928 12:26:53.470794 3674366 multiply_fwd_func.cc:80] got different data type, run type promotion automatically, this may cause data type been changed.
+[32m[2025-09-28 12:27:36,127] [    INFO][0m - 
+Training completed. 
+[0m
+[32m[2025-09-28 12:27:36,127] [    INFO][0m - Saving model checkpoint to /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[32m[2025-09-28 12:27:36,450] [    INFO][0m - Saving with merge_tensor_parallel, tensor_parallel_rank > 0 don't need save[0m
+I0928 12:29:03.455601 265173 init.cc:238] ENV [CUSTOM_DEVICE_ROOT]=/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device
+I0928 12:29:03.455626 265173 init.cc:146] Try loading custom device libs from: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 12:29:03.564924 265173 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so
+I0928 12:29:03.564949 265173 custom_device_load.cc:58] Skipped lib [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so]: no custom engine Plugin symbol in this lib.
+I0928 12:29:03.568501 265173 custom_kernel.cc:68] Succeed in loading 314 custom kernel(s) from loaded lib(s), will be used like native ones.
+I0928 12:29:03.568656 265173 init.cc:158] Finished in LoadCustomDevice with libs_path: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 12:29:03.568686 265173 init.cc:244] CustomDevice: iluvatar_gpu, visible devices count: 1
+/usr/local/corex-4.3.0.20250616/lib64/python3/dist-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[33m[2025-09-28 12:29:05,906] [ WARNING][0m - sharding_parallel_degree=1 means no sharding, please set sharding to empty![0m
+[2025-09-28 12:29:05,906] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+I0928 12:29:05.907541 265173 tcp_utils.cc:134] Successfully connected to 10.1.114.10:51279
+[2025-09-28 12:29:05,908] [    INFO] topology.py:525 - Total 4 pipe comm group(s) create successfully!
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/communication/group.py:145: UserWarning: Current global rank 3 is not in group _default_pg13
+  warnings.warn(
+[2025-09-28 12:29:05,924] [    INFO] topology.py:525 - Total 4 data comm group(s) create successfully!
+[2025-09-28 12:29:05,924] [    INFO] topology.py:525 - Total 1 model comm group(s) create successfully!
+[2025-09-28 12:29:05,924] [    INFO] topology.py:525 - Total 4 sharding comm group(s) create successfully!
+[2025-09-28 12:29:05,924] [    INFO] topology.py:439 - HybridParallelInfo: rank_id: 3, mp_degree: 4, sharding_degree: 1, pp_degree: 1, dp_degree: 1, sep_degree: 1, mp_group: [0, 1, 2, 3],  sharding_group: [3], pp_group: [3], dp_group: [3], sep:group: None, check/clip group: [0, 1, 2, 3]
+[32m[2025-09-28 12:29:05,925] [    INFO][0m -     +==============================================================================+
+    |                                                                              |
+    |                         DistributedStrategy Overview                         |
+    |                                                                              |
+    +==============================================================================+
+    |                        a_sync=True <-> a_sync_configs                        |
+    +------------------------------------------------------------------------------+
+    |                               k_steps                    -1                  |
+    |                     max_merge_var_num                    1                   |
+    |                       send_queue_size                    16                  |
+    |               independent_recv_thread                  False                 |
+    |         min_send_grad_num_before_recv                    1                   |
+    |                      thread_pool_size                    1                   |
+    |                       send_wait_times                    1                   |
+    |               runtime_split_send_recv                  False                 |
+    |                        launch_barrier                   True                 |
+    |             heter_worker_device_guard                   cpu                  |
+    |                        lr_decay_steps                    10                  |
+    |                            use_ps_gpu                    0                   |
+    |                         use_gpu_graph                    0                   |
+    +==============================================================================+
+    |                    Environment Flags, Communication Flags                    |
+    +------------------------------------------------------------------------------+
+    |                                  mode                    1                   |
+    |                               elastic                  False                 |
+    |                                  auto                  False                 |
+    |                   sync_nccl_allreduce                   True                 |
+    |                         nccl_comm_num                    1                   |
+    |            use_hierarchical_allreduce                  False                 |
+    |   hierarchical_allreduce_inter_nranks                    1                   |
+    |                       sync_batch_norm                  False                 |
+    |                   fuse_all_reduce_ops                   True                 |
+    |                  fuse_grad_size_in_MB                    32                  |
+    |              fuse_grad_size_in_TFLOPS                   50.0                 |
+    |               cudnn_exhaustive_search                  False                 |
+    |             conv_workspace_size_limit                   512                  |
+    |    cudnn_batchnorm_spatial_persistent                  False                 |
+    |                        fp16_allreduce                  False                 |
+    |               last_comm_group_size_MB                   1.0                  |
+    |                find_unused_parameters                  False                 |
+    |            without_graph_optimization                   True                 |
+    |                 fuse_grad_size_in_num                    8                   |
+    |                 calc_comm_same_stream                  False                 |
+    |                                   asp                  False                 |
+    |                       fuse_grad_merge                  False                 |
+    |                             semi_auto                  False                 |
+    |                            adam_d2sum                  False                 |
+    |                           auto_search                  False                 |
+    |                        heter_ccl_mode                  False                 |
+    |                         is_fl_ps_mode                  False                 |
+    |                      with_coordinator                  False                 |
+    |                            split_data                   True                 |
+    |                  downpour_table_param                    []                  |
+    |                       fs_client_param                                        |
+    +==============================================================================+
+    |                                Build Strategy                                |
+    +------------------------------------------------------------------------------+
+    |              fuse_elewise_add_act_ops                  False                 |
+    |                       fuse_bn_act_ops                  False                 |
+    |              fuse_relu_depthwise_conv                  False                 |
+    |                    fuse_broadcast_ops                  False                 |
+    |                fuse_all_optimizer_ops                  False                 |
+    |                        enable_inplace                  False                 |
+    |     enable_backward_optimizer_op_deps                   True                 |
+    |                 cache_runtime_context                  False                 |
+    |                   fuse_bn_add_act_ops                   True                 |
+    |                    enable_auto_fusion                  False                 |
+    |                          enable_addto                  False                 |
+    |              allow_cuda_graph_capture                  False                 |
+    |                       reduce_strategy                    0                   |
+    |                    fuse_gemm_epilogue                  False                 |
+    |                   debug_graphviz_path                                        |
+    |                       fused_attention                  False                 |
+    |                     fused_feedforward                  False                 |
+    |            fuse_dot_product_attention                  False                 |
+    |                          fuse_resunit                  False                 |
+    +==============================================================================+
+[0m
+[32m[2025-09-28 12:29:05,925] [    INFO][0m - The default value for the training argument `--report_to` will change in v5 (from all installed integrations to none). In v5, you will need to use `--report_to all` to get the same behavior as now. You should start updating your code and make this info disappear :-).[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m -      Model Configuration Arguments      [0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - aistudio_repo_id              : None[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - aistudio_repo_license         : Apache License 2.0[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - aistudio_repo_private         : True[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - aistudio_token                : None[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - attention_probs_dropout_prob  : 0.1[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - continue_training             : True[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - flash_mask                    : False[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - from_aistudio                 : False[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - fuse_attention_ffn            : None[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - fuse_attention_qkv            : None[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - hidden_dropout_prob           : 0.1[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lokr                          : False[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lokr_dim                      : 8[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lokr_path                     : None[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lora                          : True[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lora_path                     : None[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lora_plus_scale               : 1.0[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lora_rank                     : 8[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - lora_use_mixer                : False[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - model_name_or_path            : baichuan-inc/Baichuan-7B[0m
+[35m[2025-09-28 12:29:05,926] [   DEBUG][0m - neftune                       : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - neftune_noise_alpha           : 5.0[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - num_prefix_tokens             : 128[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - pissa                         : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - prefix_path                   : None[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - prefix_tuning                 : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - reft                          : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - rope_scaling_factor           : 1.0[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - rslora                        : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - save_to_aistudio              : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - strategy_name                 : None[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - strategy_type                 : None[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - tokenizer_name_or_path        : None[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - use_fast_layer_norm           : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - use_long_sequence_strategies  : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - use_mora                      : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - use_quick_lora                : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - vera                          : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - vera_rank                     : 8[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - weight_blocksize              : 64[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - weight_double_quant           : False[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - weight_double_quant_block_size: 256[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - weight_quantize_algo          : None[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - [0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m -       Data Configuration Arguments      [0m
+[35m[2025-09-28 12:29:05,927] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - autoregressive                : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - chat_template                 : None[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - dataset_name_or_path          : /home/linyujie/data_dir/human_eval/lora_train[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - eval_with_do_generation       : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - greedy_zero_padding           : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - lazy                          : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - max_length                    : 2048[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - pad_to_max_length             : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - pad_to_multiple_of            : None[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - save_generation_output        : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - src_length                    : 1024[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - task_name                     : None[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - use_pose_convert              : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - zero_padding                  : False[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - [0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m -    Generation Configuration Arguments   [0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - top_k                         : 1[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - top_p                         : 1.0[0m
+[35m[2025-09-28 12:29:05,928] [   DEBUG][0m - [0m
+[32m[2025-09-28 12:29:05,930] [    INFO][0m - The global seed is set to 42, local seed is set to 49 and random seed is set to 42.[0m
+[33m[2025-09-28 12:29:05,930] [ WARNING][0m - Process rank: 3, device: iluvatar_gpu, world_size: 4, distributed training: True, 16-bits training: True[0m
+[32m[2025-09-28 12:29:05,931] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/config.json[0m
+[32m[2025-09-28 12:29:05,932] [    INFO][0m - Final model config: LlamaConfig {
+  "alibi": false,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "bos_token_id": 1,
+  "dpo_config": null,
+  "dtype": "float16",
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "immediate_clear_past_key_value": false,
+  "initializer_range": 0.02,
+  "intermediate_size": 11008,
+  "long_sequence_init_args": {},
+  "long_sequence_strategy_name": null,
+  "long_sequence_strategy_type": null,
+  "max_position_embeddings": 4096,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 32,
+  "pad_token_id": 0,
+  "paddlenlp_version": "3.0.0b4",
+  "refined_recompute": {},
+  "rms_norm_eps": 1e-06,
+  "rope_scaling_factor": 1.0,
+  "rope_scaling_type": null,
+  "rope_theta": 10000.0,
+  "seq_length": 2048,
+  "tensor_parallel_degree": 4,
+  "tensor_parallel_output": false,
+  "tensor_parallel_rank": 3,
+  "tie_word_embeddings": false,
+  "use_fast_layer_norm": false,
+  "use_flash_attention_for_generation": false,
+  "use_last_token_for_generation": false,
+  "use_long_sequence_strategies": false,
+  "vocab_size": 64000
+}
+[0m
+[32m[2025-09-28 12:29:05,932] [    INFO][0m - Creating model[0m
+[32m[2025-09-28 12:29:05,932] [    INFO][0m - We are using <class 'paddlenlp.transformers.llama.modeling.LlamaForCausalLM'> to load 'baichuan-inc/Baichuan-7B'.[0m
+[32m[2025-09-28 12:29:05,933] [    INFO][0m - Loading weights file from cache at /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/model_state.pdparams[0m
+[32m[2025-09-28 12:30:35,725] [    INFO][0m - Starting to convert orignal state_dict to tensor parallel state_dict.[0m
+[32m[2025-09-28 12:30:49,806] [    INFO][0m - Loaded weights file from disk, setting weights to model.[0m
+[32m[2025-09-28 12:30:56,824] [    INFO][0m - All model checkpoint weights were used when initializing LlamaForCausalLM.
+[0m
+[32m[2025-09-28 12:30:56,824] [    INFO][0m - All the weights of LlamaForCausalLM were initialized from the model checkpoint at baichuan-inc/Baichuan-7B.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use LlamaForCausalLM for predictions without further training.[0m
+[32m[2025-09-28 12:30:56,826] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/generation_config.json[0m
+[32m[2025-09-28 12:30:57,102] [    INFO][0m - load train[0m
+正在读取文件: /home/linyujie/data_dir/human_eval/lora_train/train.json
+文件 /home/linyujie/data_dir/human_eval/lora_train/train.json 共加载 164 条数据
+文件 /home/linyujie/data_dir/human_eval/lora_train/train.json 示例数据: {'src': '请完成如下函数实现：\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    """ Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    """\n', 'tgt': 'for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False'}
+[32m[2025-09-28 12:30:57,104] [    INFO][0m - load eval[0m
+[32m[2025-09-28 12:30:57,104] [    INFO][0m - load test[0m
+[32m[2025-09-28 12:30:57,104] [    INFO][0m - Trans the dataset text into token ids, please wait for a moment.[0m
+[32m[2025-09-28 12:30:57,290] [    INFO][0m - Mark only lora and trainable_module as trainable.[0m
+[35m[2025-09-28 12:30:57,298] [   DEBUG][0m - Frozen parameters: 1.75e+09 || Trainable parameters:1.05e+07 || Total parameters:1.76e+09|| Trainable:0.60%[0m
+[35m[2025-09-28 12:30:57,298] [   DEBUG][0m - 3: waiting for the main local process to perform work[0m
+[32m[2025-09-28 12:30:57,757] [    INFO][0m - The global seed is set to 42, local seed is set to 49 and random seed is set to 42.[0m
+[32m[2025-09-28 12:30:57,773] [    INFO][0m - Using half precision[0m
+[35m[2025-09-28 12:30:57,781] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 12:30:57,781] [   DEBUG][0m -     Training Configuration Arguments    [0m
+[35m[2025-09-28 12:30:57,781] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - _no_sync_in_gradient_accumulation: True[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - adam_beta1                    : 0.9[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - adam_beta2                    : 0.999[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - adam_epsilon                  : 1e-08[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - amp_custom_black_list         : None[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - amp_custom_white_list         : None[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - amp_master_grad               : False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - auto_parallel_resume_form_hybrid_parallel: False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - autotuner_benchmark           : False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - benchmark                     : False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - bf16                          : False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - bf16_full_eval                : False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - ckpt_quant_stage              : O0[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - context_parallel_degree       : 1[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - count_trained_tokens          : False[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - current_device                : iluvatar_gpu:7[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - data_parallel_config          : [0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - data_parallel_degree          : 1[0m
+[35m[2025-09-28 12:30:57,782] [   DEBUG][0m - data_parallel_rank            : 0[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataloader_drop_last          : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataloader_num_workers        : 0[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataset_batch_size            : 1000[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataset_kwargs                : {}[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataset_num_proc              : None[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataset_rank                  : 0[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataset_text_field            : text[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - dataset_world_size            : 1[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - ddp_find_unused_parameters    : None[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - decay_steps                   : 0[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - device                        : iluvatar_gpu[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - disable_tqdm                  : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - distributed_dataloader        : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - do_eval                       : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - do_export                     : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - do_predict                    : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - do_train                      : True[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - enable_auto_parallel          : False[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - eval_accumulation_steps       : 4[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - eval_batch_size               : 1[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - eval_packing                  : None[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - eval_steps                    : None[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - evaluation_strategy           : IntervalStrategy.NO[0m
+[35m[2025-09-28 12:30:57,783] [   DEBUG][0m - expert_max_capacity           : 4294967296[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - expert_min_capacity           : 1[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - expert_parallel_degree        : 1[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - expert_tensor_parallel_degree : 1[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - flatten_param_grads           : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - force_reshard_pp              : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - fp16                          : True[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - fp16_full_eval                : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - fp16_opt_level                : O2[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - fuse_sequence_parallel_allreduce: False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - gradient_accumulation_steps   : 4[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - greater_is_better             : True[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - hybrid_parallel_topo_order    : pp_first[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - ignore_data_skip              : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - ignore_load_lr_and_optim      : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - ignore_save_lr_and_optim      : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - label_names                   : None[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - lazy_data_processing          : True[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - learning_rate                 : 5e-05[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - load_best_model_at_end        : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - load_sharded_model            : False[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - local_process_index           : 3[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - local_rank                    : 3[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - log_level                     : -1[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - log_level_replica             : -1[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - log_on_each_node              : True[0m
+[35m[2025-09-28 12:30:57,784] [   DEBUG][0m - logging_dir                   : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval/runs/Sep28_12-29-05_TG150-worker10[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - logging_first_step            : False[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - logging_steps                 : 1[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - logging_strategy              : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - logical_process_index         : 3[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - lr_end                        : 1e-07[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - lr_scheduler_type             : SchedulerType.LINEAR[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - max_evaluate_steps            : -1[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - max_grad_norm                 : 1.0[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - max_seq_length                : 2048[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - max_steps                     : -1[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - metric_for_best_model         : accuracy[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - metrics_output_path           : None[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - minimum_eval_times            : None[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - model_init_kwargs             : None[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - no_cuda                       : False[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - no_recompute_layers           : None[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - num_cycles                    : 0.5[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - num_train_epochs              : 1.0[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - offload_optim                 : False[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - offload_recompute_inputs      : False[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - optim                         : OptimizerNames.ADAMW[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - optimizer_name_suffix         : tp03[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - ordered_save_group_size       : 0[0m
+[35m[2025-09-28 12:30:57,785] [   DEBUG][0m - output_dir                    : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - output_signal_dir             : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - overwrite_output_dir          : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pad_token_id                  : 0[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - past_index                    : -1[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pdc_download_ckpt             : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pdc_download_timeout          : 300[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - per_device_eval_batch_size    : 1[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - per_device_train_batch_size   : 1[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pipeline_parallel_config      : [0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pipeline_parallel_degree      : 1[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pipeline_parallel_rank        : 0[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - power                         : 1.0[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - pp_recompute_interval         : 1[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - prediction_loss_only          : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - process_index                 : 3[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - recompute                     : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - recompute_granularity         : full[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - recompute_use_reentrant       : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - refined_recompute             : {}[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - release_grads                 : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - remove_unused_columns         : True[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - report_to                     : ['visualdl'][0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - resume_from_checkpoint        : None[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - run_name                      : /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - save_on_each_node             : False[0m
+[35m[2025-09-28 12:30:57,786] [   DEBUG][0m - save_sharded_model            : False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - save_sharding_stage1_model_include_freeze_params: False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - save_steps                    : 41[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - save_strategy                 : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - save_total_limit              : 10[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - scale_loss                    : 512.0[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - seed                          : 42[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sep_parallel_degree           : 1[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sequence_parallel             : False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sequence_parallel_config      : [0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding                      : [][0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding_comm_buffer_size_MB  : -1[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding_degree               : -1[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding_parallel_config      : [0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding_parallel_degree      : 1[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding_parallel_mesh_dimension: dp[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - sharding_parallel_rank        : 0[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_load_dataset           : True[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_load_sharding_stage1_model: False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_log                    : False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_save                   : False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_save_model_state       : True[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_save_model_with_tensor_fusion: False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - should_save_sharding_stage1_model: False[0m
+[35m[2025-09-28 12:30:57,787] [   DEBUG][0m - skip_data_intervals           : None[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - skip_memory_metrics           : True[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - skip_profile_timer            : True[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - split_inputs_sequence_dim     : True[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - ssa_group_size_ratio          : 0.25[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - tensor_parallel_config        : [0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - tensor_parallel_degree        : 4[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - tensor_parallel_output        : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - tensor_parallel_rank          : 3[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - to_static                     : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - train_batch_size              : 1[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - unified_checkpoint            : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - unified_checkpoint_config     : [0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_async_save                : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_expert_parallel           : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_flash_attention           : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_fused_dropout_add         : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_fused_linear              : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_fused_linear_cross_entropy: False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_fused_rms_norm            : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_fused_rope                : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_hybrid_parallel           : True[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - use_ssa                       : False[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - virtual_pp_degree             : 1[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - wandb_api_key                 : None[0m
+[35m[2025-09-28 12:30:57,788] [   DEBUG][0m - wandb_http_proxy              : None[0m
+[35m[2025-09-28 12:30:57,789] [   DEBUG][0m - warmup_ratio                  : 0.0[0m
+[35m[2025-09-28 12:30:57,789] [   DEBUG][0m - warmup_steps                  : 30[0m
+[35m[2025-09-28 12:30:57,789] [   DEBUG][0m - weight_decay                  : 0.0[0m
+[35m[2025-09-28 12:30:57,789] [   DEBUG][0m - weight_name_suffix            : tp03[0m
+[35m[2025-09-28 12:30:57,789] [   DEBUG][0m - world_size                    : 4[0m
+[35m[2025-09-28 12:30:57,789] [   DEBUG][0m - [0m
+[32m[2025-09-28 12:30:57,790] [    INFO][0m - Starting training from resume_from_checkpoint : None[0m
+[2025-09-28 12:30:57,794] [    INFO] tensor_parallel.py:34 - start broadcast mp parameters
+[2025-09-28 12:30:57,901] [    INFO] tensor_parallel.py:57 - mp's parameters is ready
+[2025-09-28 12:30:57,902] [ WARNING] hybrid_parallel_optimizer.py:327 - While using ClipGradByGlobalNorm in TensorParallel, PipelineParallel or Sharding, the grad clip of original optimizer will be changed.
+[32m[2025-09-28 12:30:57,902] [    INFO][0m - [timelog] checkpoint loading time: 0.00s (2025-09-28 12:30:57) [0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m - ***** Running training *****[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Num examples = 164[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Num Epochs = 1[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Instantaneous batch size per device = 1[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Total train batch size (w. parallel, distributed & accumulation) = 4[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Gradient Accumulation steps = 4[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Total optimization steps = 41[0m
+[32m[2025-09-28 12:30:57,902] [    INFO][0m -   Total num train samples = 164[0m
+[35m[2025-09-28 12:30:57,905] [   DEBUG][0m -   Number of trainable parameters = 10,502,144 (per device)[0m
+[35m[2025-09-28 12:30:57,908] [   DEBUG][0m -   Number of trainable parameters = 42,008,576 (all devices, roughly)[0m
+W0928 12:30:57.960301 265173 multiply_fwd_func.cc:80] got different data type, run type promotion automatically, this may cause data type been changed.
+[32m[2025-09-28 12:31:42,560] [    INFO][0m - Saving model checkpoint to /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval/checkpoint-41[0m
+[32m[2025-09-28 12:31:42,868] [    INFO][0m - Saving with merge_tensor_parallel, tensor_parallel_rank > 0 don't need save[0m
+[32m[2025-09-28 12:31:43,002] [    INFO][0m - Saving optimizer files.[0m
+[32m[2025-09-28 12:31:43,536] [    INFO][0m - [timelog] checkpoint saving time: 0.98s (2025-09-28 12:31:43) [0m
+[32m[2025-09-28 12:31:43,536] [    INFO][0m - 
+Training completed. 
+[0m
+[32m[2025-09-28 12:31:43,537] [    INFO][0m - Saving model checkpoint to /data/linyujie/PaddleNLP/lora/baichuan7b_ts/humaneval[0m
+[32m[2025-09-28 12:31:43,806] [    INFO][0m - Saving with merge_tensor_parallel, tensor_parallel_rank > 0 don't need save[0m

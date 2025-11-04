@@ -1,0 +1,316 @@
+I0928 06:28:57.579631 1182084 init.cc:238] ENV [CUSTOM_DEVICE_ROOT]=/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device
+I0928 06:28:57.579672 1182084 init.cc:146] Try loading custom device libs from: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 06:28:57.691641 1182084 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so
+I0928 06:28:57.691664 1182084 custom_device_load.cc:58] Skipped lib [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so]: no custom engine Plugin symbol in this lib.
+I0928 06:28:57.695355 1182084 custom_kernel.cc:68] Succeed in loading 314 custom kernel(s) from loaded lib(s), will be used like native ones.
+I0928 06:28:57.695518 1182084 init.cc:158] Finished in LoadCustomDevice with libs_path: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 06:28:57.695541 1182084 init.cc:244] CustomDevice: iluvatar_gpu, visible devices count: 1
+/usr/local/corex-4.3.0.20250616/lib64/python3/dist-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[33m[2025-09-28 06:28:59,801] [ WARNING][0m - sharding_parallel_degree=1 means no sharding, please set sharding to empty![0m
+[2025-09-28 06:28:59,802] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+I0928 06:28:59.803787 1182084 tcp_utils.cc:134] Successfully connected to 10.1.114.10:38220
+[2025-09-28 06:28:59,840] [    INFO] topology.py:525 - Total 4 pipe comm group(s) create successfully!
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/communication/group.py:145: UserWarning: Current global rank 3 is not in group _default_pg13
+  warnings.warn(
+[2025-09-28 06:28:59,856] [    INFO] topology.py:525 - Total 4 data comm group(s) create successfully!
+[2025-09-28 06:28:59,856] [    INFO] topology.py:525 - Total 1 model comm group(s) create successfully!
+[2025-09-28 06:28:59,856] [    INFO] topology.py:525 - Total 4 sharding comm group(s) create successfully!
+[2025-09-28 06:28:59,856] [    INFO] topology.py:439 - HybridParallelInfo: rank_id: 3, mp_degree: 4, sharding_degree: 1, pp_degree: 1, dp_degree: 1, sep_degree: 1, mp_group: [0, 1, 2, 3],  sharding_group: [3], pp_group: [3], dp_group: [3], sep:group: None, check/clip group: [0, 1, 2, 3]
+[32m[2025-09-28 06:28:59,857] [    INFO][0m -     +==============================================================================+
+    |                                                                              |
+    |                         DistributedStrategy Overview                         |
+    |                                                                              |
+    +==============================================================================+
+    |                        a_sync=True <-> a_sync_configs                        |
+    +------------------------------------------------------------------------------+
+    |                               k_steps                    -1                  |
+    |                     max_merge_var_num                    1                   |
+    |                       send_queue_size                    16                  |
+    |               independent_recv_thread                  False                 |
+    |         min_send_grad_num_before_recv                    1                   |
+    |                      thread_pool_size                    1                   |
+    |                       send_wait_times                    1                   |
+    |               runtime_split_send_recv                  False                 |
+    |                        launch_barrier                   True                 |
+    |             heter_worker_device_guard                   cpu                  |
+    |                        lr_decay_steps                    10                  |
+    |                            use_ps_gpu                    0                   |
+    |                         use_gpu_graph                    0                   |
+    +==============================================================================+
+    |                    Environment Flags, Communication Flags                    |
+    +------------------------------------------------------------------------------+
+    |                                  mode                    1                   |
+    |                               elastic                  False                 |
+    |                                  auto                  False                 |
+    |                   sync_nccl_allreduce                   True                 |
+    |                         nccl_comm_num                    1                   |
+    |            use_hierarchical_allreduce                  False                 |
+    |   hierarchical_allreduce_inter_nranks                    1                   |
+    |                       sync_batch_norm                  False                 |
+    |                   fuse_all_reduce_ops                   True                 |
+    |                  fuse_grad_size_in_MB                    32                  |
+    |              fuse_grad_size_in_TFLOPS                   50.0                 |
+    |               cudnn_exhaustive_search                  False                 |
+    |             conv_workspace_size_limit                   512                  |
+    |    cudnn_batchnorm_spatial_persistent                  False                 |
+    |                        fp16_allreduce                  False                 |
+    |               last_comm_group_size_MB                   1.0                  |
+    |                find_unused_parameters                  False                 |
+    |            without_graph_optimization                   True                 |
+    |                 fuse_grad_size_in_num                    8                   |
+    |                 calc_comm_same_stream                  False                 |
+    |                                   asp                  False                 |
+    |                       fuse_grad_merge                  False                 |
+    |                             semi_auto                  False                 |
+    |                            adam_d2sum                  False                 |
+    |                           auto_search                  False                 |
+    |                        heter_ccl_mode                  False                 |
+    |                         is_fl_ps_mode                  False                 |
+    |                      with_coordinator                  False                 |
+    |                            split_data                   True                 |
+    |                  downpour_table_param                    []                  |
+    |                       fs_client_param                                        |
+    +==============================================================================+
+    |                                Build Strategy                                |
+    +------------------------------------------------------------------------------+
+    |              fuse_elewise_add_act_ops                  False                 |
+    |                       fuse_bn_act_ops                  False                 |
+    |              fuse_relu_depthwise_conv                  False                 |
+    |                    fuse_broadcast_ops                  False                 |
+    |                fuse_all_optimizer_ops                  False                 |
+    |                        enable_inplace                  False                 |
+    |     enable_backward_optimizer_op_deps                   True                 |
+    |                 cache_runtime_context                  False                 |
+    |                   fuse_bn_add_act_ops                   True                 |
+    |                    enable_auto_fusion                  False                 |
+    |                          enable_addto                  False                 |
+    |              allow_cuda_graph_capture                  False                 |
+    |                       reduce_strategy                    0                   |
+    |                    fuse_gemm_epilogue                  False                 |
+    |                   debug_graphviz_path                                        |
+    |                       fused_attention                  False                 |
+    |                     fused_feedforward                  False                 |
+    |            fuse_dot_product_attention                  False                 |
+    |                          fuse_resunit                  False                 |
+    +==============================================================================+
+[0m
+[32m[2025-09-28 06:28:59,858] [    INFO][0m - The default value for the training argument `--report_to` will change in v5 (from all installed integrations to none). In v5, you will need to use `--report_to all` to get the same behavior as now. You should start updating your code and make this info disappear :-).[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m -      Model Configuration Arguments      [0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - aistudio_repo_id              : None[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - aistudio_repo_license         : Apache License 2.0[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - aistudio_repo_private         : True[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - aistudio_token                : None[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - attention_probs_dropout_prob  : 0.1[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - continue_training             : True[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - flash_mask                    : False[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - from_aistudio                 : False[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - fuse_attention_ffn            : None[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - fuse_attention_qkv            : None[0m
+[35m[2025-09-28 06:28:59,858] [   DEBUG][0m - hidden_dropout_prob           : 0.1[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lokr                          : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lokr_dim                      : 8[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lokr_path                     : None[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lora                          : True[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lora_path                     : None[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lora_plus_scale               : 1.0[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lora_rank                     : 8[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - lora_use_mixer                : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - model_name_or_path            : baichuan-inc/Baichuan-13B-Base[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - neftune                       : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - neftune_noise_alpha           : 5.0[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - num_prefix_tokens             : 128[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - pissa                         : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - prefix_path                   : None[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - prefix_tuning                 : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - reft                          : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - rope_scaling_factor           : 1.0[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - rslora                        : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - save_to_aistudio              : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - strategy_name                 : None[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - strategy_type                 : None[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - tokenizer_name_or_path        : None[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - use_fast_layer_norm           : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - use_long_sequence_strategies  : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - use_mora                      : False[0m
+[35m[2025-09-28 06:28:59,859] [   DEBUG][0m - use_quick_lora                : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - vera                          : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - vera_rank                     : 8[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - weight_blocksize              : 64[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - weight_double_quant           : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - weight_double_quant_block_size: 256[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - weight_quantize_algo          : None[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - [0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m -       Data Configuration Arguments      [0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - autoregressive                : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - chat_template                 : None[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - dataset_name_or_path          : /home/linyujie/data_dir/mmlu/lora_train[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - eval_with_do_generation       : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - greedy_zero_padding           : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - lazy                          : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - max_length                    : 2048[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - pad_to_max_length             : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - pad_to_multiple_of            : None[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - save_generation_output        : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - src_length                    : 1024[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - task_name                     : None[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - use_pose_convert              : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - zero_padding                  : False[0m
+[35m[2025-09-28 06:28:59,860] [   DEBUG][0m - [0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m -    Generation Configuration Arguments   [0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m - top_k                         : 1[0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m - top_p                         : 1.0[0m
+[35m[2025-09-28 06:28:59,861] [   DEBUG][0m - [0m
+[32m[2025-09-28 06:28:59,863] [    INFO][0m - The global seed is set to 42, local seed is set to 49 and random seed is set to 42.[0m
+[33m[2025-09-28 06:28:59,863] [ WARNING][0m - Process rank: 3, device: iluvatar_gpu, world_size: 4, distributed training: True, 16-bits training: True[0m
+(…)ichuan-inc/Baichuan-13B-Base/config.json:   0%|          | 0.00/550 [00:00<?, ?B/s](…)ichuan-inc/Baichuan-13B-Base/config.json: 100%|██████████| 550/550 [00:00<00:00, 4.57MB/s]
+[32m[2025-09-28 06:29:00,212] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-13B-Base/config.json[0m
+[32m[2025-09-28 06:29:00,213] [    INFO][0m - Final model config: LlamaConfig {
+  "_from_model_config": true,
+  "alibi": true,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "bos_token_id": 1,
+  "dpo_config": null,
+  "dtype": "float16",
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 5120,
+  "immediate_clear_past_key_value": false,
+  "initializer_range": 0.02,
+  "intermediate_size": 13696,
+  "long_sequence_init_args": {},
+  "long_sequence_strategy_name": null,
+  "long_sequence_strategy_type": null,
+  "max_position_embeddings": 4096,
+  "model_type": "llama",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 40,
+  "pad_token_id": 0,
+  "paddlenlp_version": "3.0.0b4",
+  "refined_recompute": {},
+  "rms_norm_eps": 1e-06,
+  "rope_scaling_factor": 1.0,
+  "rope_scaling_type": null,
+  "rope_theta": 10000.0,
+  "seq_length": 2048,
+  "tensor_parallel_degree": 4,
+  "tensor_parallel_output": false,
+  "tensor_parallel_rank": 3,
+  "tie_word_embeddings": false,
+  "use_fast_layer_norm": false,
+  "use_flash_attention_for_generation": false,
+  "use_last_token_for_generation": false,
+  "use_long_sequence_strategies": false,
+  "vocab_size": 64000
+}
+[0m
+[32m[2025-09-28 06:29:00,213] [    INFO][0m - Creating model[0m
+[32m[2025-09-28 06:29:00,213] [    INFO][0m - We are using <class 'paddlenlp.transformers.llama.modeling.LlamaForCausalLM'> to load 'baichuan-inc/Baichuan-13B-Base'.[0m
+(…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 0.00/26.5G [00:00<?, ?B/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 10.5M/26.5G [00:00<12:40, 34.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 21.0M/26.5G [00:00<15:53, 27.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 31.5M/26.5G [00:01<25:01, 17.7MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 41.9M/26.5G [00:04<1:09:21, 6.36MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 52.4M/26.5G [00:09<1:49:41, 4.02MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 62.9M/26.5G [00:10<1:28:30, 4.98MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 73.4M/26.5G [00:10<1:04:05, 6.88MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 83.9M/26.5G [00:11<51:35, 8.54MB/s]  (…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 94.4M/26.5G [00:11<43:09, 10.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 105M/26.5G [00:12<37:35, 11.7MB/s] (…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 115M/26.5G [00:12<33:24, 13.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   0%|          | 126M/26.5G [00:13<30:35, 14.4MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 136M/26.5G [00:14<28:38, 15.4MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 147M/26.5G [00:14<27:32, 16.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 157M/26.5G [00:15<26:32, 16.6MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 168M/26.5G [00:15<25:53, 17.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 178M/26.5G [00:16<25:17, 17.4MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 189M/26.5G [00:17<25:15, 17.4MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 199M/26.5G [00:17<24:54, 17.6MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 210M/26.5G [00:18<24:42, 17.7MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 220M/26.5G [00:18<24:34, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 231M/26.5G [00:19<24:34, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 241M/26.5G [00:19<24:29, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 252M/26.5G [00:20<24:25, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 262M/26.5G [00:21<24:25, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 273M/26.5G [00:21<24:22, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 283M/26.5G [00:22<24:33, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 294M/26.5G [00:22<24:10, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 304M/26.5G [00:23<26:09, 16.7MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 315M/26.5G [00:24<23:53, 18.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|          | 325M/26.5G [00:24<23:51, 18.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|▏         | 336M/26.5G [00:25<23:58, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|▏         | 346M/26.5G [00:25<24:02, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|▏         | 357M/26.5G [00:26<24:09, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|▏         | 367M/26.5G [00:26<24:04, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|▏         | 377M/26.5G [00:27<24:15, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   1%|▏         | 388M/26.5G [00:28<24:10, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 398M/26.5G [00:28<24:10, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 409M/26.5G [00:29<24:11, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 419M/26.5G [00:29<24:12, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 430M/26.5G [00:30<24:13, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 440M/26.5G [00:31<24:02, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 451M/26.5G [00:31<24:02, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 461M/26.5G [00:32<24:10, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 472M/26.5G [00:32<24:04, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 482M/26.5G [00:33<24:19, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 493M/26.5G [00:33<24:09, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 503M/26.5G [00:34<24:01, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 514M/26.5G [00:35<24:08, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 524M/26.5G [00:35<24:07, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 535M/26.5G [00:36<24:06, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 545M/26.5G [00:36<24:05, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 556M/26.5G [00:37<24:24, 17.7MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 566M/26.5G [00:38<23:59, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 577M/26.5G [00:38<23:59, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 587M/26.5G [00:39<24:01, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 598M/26.5G [00:39<23:53, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 608M/26.5G [00:40<25:44, 16.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 619M/26.5G [00:40<23:23, 18.5MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 629M/26.5G [00:41<23:40, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 640M/26.5G [00:42<23:43, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 650M/26.5G [00:42<23:43, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   2%|▏         | 661M/26.5G [00:43<23:58, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 671M/26.5G [00:44<26:26, 16.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 682M/26.5G [00:44<23:47, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 692M/26.5G [00:45<23:14, 18.5MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 703M/26.5G [00:45<23:21, 18.4MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 713M/26.5G [00:46<23:27, 18.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 724M/26.5G [00:46<23:44, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 734M/26.5G [00:47<23:46, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 744M/26.5G [00:47<23:47, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 755M/26.5G [00:48<23:50, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 765M/26.5G [00:49<23:44, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 776M/26.5G [00:49<23:57, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 786M/26.5G [00:50<23:49, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 797M/26.5G [00:50<23:56, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 807M/26.5G [00:51<23:39, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 818M/26.5G [00:52<23:49, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 828M/26.5G [00:52<23:51, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 839M/26.5G [00:53<23:39, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 849M/26.5G [00:53<23:49, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 860M/26.5G [00:54<23:50, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 870M/26.5G [00:54<23:40, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 881M/26.5G [00:55<23:58, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 891M/26.5G [00:56<23:47, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 902M/26.5G [00:56<23:38, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 912M/26.5G [00:57<23:43, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   3%|▎         | 923M/26.5G [00:57<23:52, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▎         | 933M/26.5G [00:58<23:33, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▎         | 944M/26.5G [00:59<23:37, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▎         | 954M/26.5G [00:59<23:53, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▎         | 965M/26.5G [01:00<23:42, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▎         | 975M/26.5G [01:00<23:40, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▎         | 986M/26.5G [01:01<23:42, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 996M/26.5G [01:01<23:40, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.01G/26.5G [01:02<23:36, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.02G/26.5G [01:03<23:42, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.03G/26.5G [01:03<23:42, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.04G/26.5G [01:04<23:34, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.05G/26.5G [01:04<23:42, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.06G/26.5G [01:05<23:34, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.07G/26.5G [01:06<23:37, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.08G/26.5G [01:06<23:41, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.09G/26.5G [01:07<23:41, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.10G/26.5G [01:07<23:25, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.11G/26.5G [01:08<23:40, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.12G/26.5G [01:08<23:32, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.13G/26.5G [01:09<23:19, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.14G/26.5G [01:10<23:21, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.15G/26.5G [01:10<23:36, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.16G/26.5G [01:11<23:29, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.17G/26.5G [01:11<23:22, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   4%|▍         | 1.18G/26.5G [01:12<23:24, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.20G/26.5G [01:13<23:29, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.21G/26.5G [01:13<23:30, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.22G/26.5G [01:14<25:56, 16.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.23G/26.5G [01:14<23:27, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.24G/26.5G [01:15<22:49, 18.5MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.25G/26.5G [01:15<23:02, 18.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.26G/26.5G [01:16<23:03, 18.3MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.27G/26.5G [01:17<23:24, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.28G/26.5G [01:17<23:25, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.29G/26.5G [01:18<23:41, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.30G/26.5G [01:18<23:18, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.31G/26.5G [01:19<23:20, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▍         | 1.32G/26.5G [01:20<23:19, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.33G/26.5G [01:20<23:18, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.34G/26.5G [01:21<23:12, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.35G/26.5G [01:21<23:27, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.36G/26.5G [01:22<23:27, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.37G/26.5G [01:22<23:25, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.38G/26.5G [01:23<23:19, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.39G/26.5G [01:24<23:12, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.41G/26.5G [01:24<23:17, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.42G/26.5G [01:25<23:42, 17.7MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.43G/26.5G [01:25<23:07, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.44G/26.5G [01:26<23:09, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.45G/26.5G [01:27<23:18, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   5%|▌         | 1.46G/26.5G [01:27<23:01, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.47G/26.5G [01:28<23:13, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.48G/26.5G [01:28<23:38, 17.7MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.49G/26.5G [01:29<23:01, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.50G/26.5G [01:29<23:13, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.51G/26.5G [01:30<23:13, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.52G/26.5G [01:31<23:01, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.53G/26.5G [01:31<23:07, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.54G/26.5G [01:32<23:05, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.55G/26.5G [01:32<23:04, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.56G/26.5G [01:33<23:07, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.57G/26.5G [01:34<23:13, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.58G/26.5G [01:34<23:08, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.59G/26.5G [01:35<23:14, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.60G/26.5G [01:35<23:03, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.61G/26.5G [01:36<23:01, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.63G/26.5G [01:36<23:03, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.64G/26.5G [01:37<22:58, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.65G/26.5G [01:38<23:04, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▌         | 1.66G/26.5G [01:38<23:03, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▋         | 1.67G/26.5G [01:39<22:54, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▋         | 1.68G/26.5G [01:39<23:00, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▋         | 1.69G/26.5G [01:40<23:04, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▋         | 1.70G/26.5G [01:41<22:55, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▋         | 1.71G/26.5G [01:41<23:13, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   6%|▋         | 1.72G/26.5G [01:42<22:55, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.73G/26.5G [01:42<23:25, 17.6MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.74G/26.5G [01:43<22:55, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.75G/26.5G [01:43<22:43, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.76G/26.5G [01:44<23:11, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.77G/26.5G [01:45<22:49, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.78G/26.5G [01:45<22:48, 18.1MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.79G/26.5G [01:46<22:54, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.80G/26.5G [01:46<22:52, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.81G/26.5G [01:47<22:51, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.82G/26.5G [01:48<22:59, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.84G/26.5G [01:48<22:48, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.85G/26.5G [01:49<22:51, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.86G/26.5G [01:49<23:08, 17.8MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.87G/26.5G [01:50<22:57, 17.9MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.88G/26.5G [01:50<22:36, 18.2MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.89G/26.5G [01:51<22:46, 18.0MB/s](…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.90G/26.5G [01:52<22:46, 18.0MB/s][2025-09-28 06:31:02,892] [ WARNING] common.py:192 - Error while downloading from https://bj.bcebos.com/paddlenlp/models/community/baichuan-inc/Baichuan-13B-Base/model_state.pdparams: HTTPSConnectionPool(host='bj.bcebos.com', port=443): Read timed out.
+Trying to resume download...
+(…)c/Baichuan-13B-Base/model_state.pdparams:   7%|▋         | 1.90G/26.5G [02:03<26:45, 15.3MB/s]
+Traceback (most recent call last):
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 779, in _error_catcher
+    yield
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 904, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 887, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+  File "/root/anaconda3/envs/paddle/lib/python3.10/http/client.py", line 466, in read
+    s = self.fp.read(amt)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/socket.py", line 717, in readinto
+    return self._sock.recv_into(b)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/ssl.py", line 1307, in recv_into
+    return self.read(nbytes, buffer)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/ssl.py", line 1163, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/requests/models.py", line 820, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 1091, in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 980, in read
+    data = self._raw_read(amt)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 903, in _raw_read
+    with self._error_catcher():
+  File "/root/anaconda3/envs/paddle/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/urllib3/response.py", line 784, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='bj.bcebos.com', port=443): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/common.py", line 178, in http_get
+    for chunk in r.iter_content(chunk_size=DOWNLOAD_CHUNK_SIZE):
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/requests/models.py", line 826, in generate
+    raise ConnectionError(e)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='bj.bcebos.com', port=443): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/common.py", line 597, in raise_for_status
+    response.raise_for_status()
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://bj.bcebos.com/paddlenlp/models/community/baichuan-inc/Baichuan-13B-Base/model_state.pdparams
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/__init__.py", line 251, in resolve_file_path
+    cached_file = bos_download(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/bos_download.py", line 241, in bos_download
+    http_get(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/common.py", line 195, in http_get
+    return http_get(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/common.py", line 138, in http_get
+    r = _request_wrapper(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/common.py", line 369, in _request_wrapper
+    raise_for_status(response)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/common.py", line 607, in raise_for_status
+    raise HfHubHTTPError(str(e), response=None) from e
+huggingface_hub.errors.HfHubHTTPError: 429 Client Error: Too Many Requests for url: https://bj.bcebos.com/paddlenlp/models/community/baichuan-inc/Baichuan-13B-Base/model_state.pdparams
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/linyujie/PaddleNLP/llm/run_finetune.py", line 765, in <module>
+    main()
+  File "/home/linyujie/PaddleNLP/llm/run_finetune.py", line 243, in main
+    model = model_class.from_pretrained(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/transformers/auto/modeling.py", line 798, in from_pretrained
+    return cls._from_pretrained(pretrained_model_name_or_path, *model_args, **kwargs)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/transformers/auto/modeling.py", line 346, in _from_pretrained
+    return model_class.from_pretrained(pretrained_model_name_or_path, *model_args, **kwargs)
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/transformers/model_utils.py", line 2462, in from_pretrained
+    resolved_archive_file, resolved_sharded_files, sharded_metadata, is_sharded = cls._resolve_model_file_path(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/transformers/model_utils.py", line 1857, in _resolve_model_file_path
+    resolved_archive_file = resolve_file_path(
+  File "/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddlenlp/utils/download/__init__.py", line 277, in resolve_file_path
+    raise EnvironmentError(f"There was a specific connection error when trying to load {repo_id}:\n{err}")
+OSError: There was a specific connection error when trying to load baichuan-inc/Baichuan-13B-Base:
+429 Client Error: Too Many Requests for url: https://bj.bcebos.com/paddlenlp/models/community/baichuan-inc/Baichuan-13B-Base/model_state.pdparams

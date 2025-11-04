@@ -1,0 +1,527 @@
+I0928 14:35:25.592350 2120721 init.cc:238] ENV [CUSTOM_DEVICE_ROOT]=/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device
+I0928 14:35:25.592401 2120721 init.cc:146] Try loading custom device libs from: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 14:35:25.706045 2120721 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so
+I0928 14:35:25.706081 2120721 custom_device_load.cc:58] Skipped lib [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so]: no custom engine Plugin symbol in this lib.
+I0928 14:35:25.709790 2120721 custom_kernel.cc:68] Succeed in loading 314 custom kernel(s) from loaded lib(s), will be used like native ones.
+I0928 14:35:25.709956 2120721 init.cc:158] Finished in LoadCustomDevice with libs_path: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 14:35:25.709982 2120721 init.cc:244] CustomDevice: iluvatar_gpu, visible devices count: 1
+/usr/local/corex-4.3.0.20250616/lib64/python3/dist-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[33m[2025-09-28 14:35:27,853] [ WARNING][0m - evaluation_strategy reset to IntervalStrategy.STEPS for do_eval is True. you can also set evaluation_strategy='epoch'.[0m
+[2025-09-28 14:35:27,853] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+I0928 14:35:27.854692 2120721 tcp_utils.cc:111] Retry to connect to 10.1.114.10:58832 while the server is not yet listening.
+I0928 14:35:30.854840 2120721 tcp_utils.cc:134] Successfully connected to 10.1.114.10:58832
+[2025-09-28 14:35:30,892] [    INFO] topology.py:525 - Total 12 pipe comm group(s) create successfully!
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/communication/group.py:145: UserWarning: Current global rank 4 is not in group _default_pg14
+  warnings.warn(
+[2025-09-28 14:35:30,908] [    INFO] topology.py:525 - Total 12 data comm group(s) create successfully!
+[2025-09-28 14:35:30,908] [    INFO] topology.py:525 - Total 3 model comm group(s) create successfully!
+[2025-09-28 14:35:30,908] [    INFO] topology.py:525 - Total 4 sharding comm group(s) create successfully!
+[2025-09-28 14:35:30,908] [    INFO] topology.py:439 - HybridParallelInfo: rank_id: 4, mp_degree: 4, sharding_degree: 3, pp_degree: 1, dp_degree: 1, sep_degree: 1, mp_group: [4, 5, 6, 7],  sharding_group: [0, 4, 8], pp_group: [4], dp_group: [4], sep:group: None, check/clip group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[32m[2025-09-28 14:35:30,909] [    INFO][0m -     +==============================================================================+
+    |                                                                              |
+    |                         DistributedStrategy Overview                         |
+    |                                                                              |
+    +==============================================================================+
+    |                        a_sync=True <-> a_sync_configs                        |
+    +------------------------------------------------------------------------------+
+    |                               k_steps                    -1                  |
+    |                     max_merge_var_num                    1                   |
+    |                       send_queue_size                    16                  |
+    |               independent_recv_thread                  False                 |
+    |         min_send_grad_num_before_recv                    1                   |
+    |                      thread_pool_size                    1                   |
+    |                       send_wait_times                    1                   |
+    |               runtime_split_send_recv                  False                 |
+    |                        launch_barrier                   True                 |
+    |             heter_worker_device_guard                   cpu                  |
+    |                        lr_decay_steps                    10                  |
+    |                            use_ps_gpu                    0                   |
+    |                         use_gpu_graph                    0                   |
+    +==============================================================================+
+    |                    Environment Flags, Communication Flags                    |
+    +------------------------------------------------------------------------------+
+    |                                  mode                    1                   |
+    |                               elastic                  False                 |
+    |                                  auto                  False                 |
+    |                   sync_nccl_allreduce                   True                 |
+    |                         nccl_comm_num                    1                   |
+    |            use_hierarchical_allreduce                  False                 |
+    |   hierarchical_allreduce_inter_nranks                    1                   |
+    |                       sync_batch_norm                  False                 |
+    |                   fuse_all_reduce_ops                   True                 |
+    |                  fuse_grad_size_in_MB                    32                  |
+    |              fuse_grad_size_in_TFLOPS                   50.0                 |
+    |               cudnn_exhaustive_search                  False                 |
+    |             conv_workspace_size_limit                   512                  |
+    |    cudnn_batchnorm_spatial_persistent                  False                 |
+    |                        fp16_allreduce                  False                 |
+    |               last_comm_group_size_MB                   1.0                  |
+    |                find_unused_parameters                  False                 |
+    |            without_graph_optimization                   True                 |
+    |                 fuse_grad_size_in_num                    8                   |
+    |                 calc_comm_same_stream                  False                 |
+    |                                   asp                  False                 |
+    |                       fuse_grad_merge                  False                 |
+    |                             semi_auto                  False                 |
+    |                            adam_d2sum                  False                 |
+    |                           auto_search                  False                 |
+    |                        heter_ccl_mode                  False                 |
+    |                         is_fl_ps_mode                  False                 |
+    |                      with_coordinator                  False                 |
+    |                            split_data                   True                 |
+    |                  downpour_table_param                    []                  |
+    |                       fs_client_param                                        |
+    +==============================================================================+
+    |                                Build Strategy                                |
+    +------------------------------------------------------------------------------+
+    |              fuse_elewise_add_act_ops                  False                 |
+    |                       fuse_bn_act_ops                  False                 |
+    |              fuse_relu_depthwise_conv                  False                 |
+    |                    fuse_broadcast_ops                  False                 |
+    |                fuse_all_optimizer_ops                  False                 |
+    |                        enable_inplace                  False                 |
+    |     enable_backward_optimizer_op_deps                   True                 |
+    |                 cache_runtime_context                  False                 |
+    |                   fuse_bn_add_act_ops                   True                 |
+    |                    enable_auto_fusion                  False                 |
+    |                          enable_addto                  False                 |
+    |              allow_cuda_graph_capture                  False                 |
+    |                       reduce_strategy                    0                   |
+    |                    fuse_gemm_epilogue                  False                 |
+    |                   debug_graphviz_path                                        |
+    |                       fused_attention                  False                 |
+    |                     fused_feedforward                  False                 |
+    |            fuse_dot_product_attention                  False                 |
+    |                          fuse_resunit                  False                 |
+    +==============================================================================+
+[0m
+[32m[2025-09-28 14:35:30,910] [    INFO][0m - The default value for the training argument `--report_to` will change in v5 (from all installed integrations to none). In v5, you will need to use `--report_to all` to get the same behavior as now. You should start updating your code and make this info disappear :-).[0m
+[32m[2025-09-28 14:35:30,910] [    INFO][0m - Both warmup_ratio and warmup_steps given, warmup_steps will override any effect of warmup_ratio during training[0m
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+[2025-09-28 14:35:30,911] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+[2025-09-28 14:35:30,911] [ WARNING] fleet.py:322 - The dygraph parallel environment has been initialized.
+[2025-09-28 14:35:30,911] [ WARNING] fleet.py:350 - The dygraph hybrid parallel environment has been initialized.
+[32m[2025-09-28 14:35:30,913] [    INFO][0m - The global seed is set to 46, local seed is set to 58 and random seed is set to 42.[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m -      Model Configuration Arguments      [0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - attention_probs_dropout_prob  : 0.1[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - continue_training             : True[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - fuse_attention_ffn            : None[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - fuse_attention_qkv            : None[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - hidden_dropout_prob           : 0.1[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - model_name_or_path            : baichuan-inc/Baichuan-7B[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - num_hidden_layers             : None[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - tokenizer_name_or_path        : baichuan-inc/Baichuan-7B[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - use_fast_layer_norm           : False[0m
+[35m[2025-09-28 14:35:30,913] [   DEBUG][0m - [0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m -       Data Configuration Arguments      [0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - data_cache                    : None[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - data_impl                     : mmap[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - input_dir                     : /home/linyujie/PaddleNLP/data/data[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - max_seq_length                : 2048[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - share_folder                  : False[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - skip_warmup                   : True[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - split                         : 949,50,1[0m
+[35m[2025-09-28 14:35:30,914] [   DEBUG][0m - [0m
+[33m[2025-09-28 14:35:30,914] [ WARNING][0m - Process rank: 4, device: iluvatar_gpu, world_size: 12, distributed training: True, 16-bits training: True[0m
+[32m[2025-09-28 14:35:31,018] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/config.json[0m
+Final pre-training config: LlamaConfig {
+  "alibi": false,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "bos_token_id": 1,
+  "dpo_config": null,
+  "dtype": "bfloat16",
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "immediate_clear_past_key_value": false,
+  "initializer_range": 0.02,
+  "intermediate_size": 11008,
+  "long_sequence_init_args": {},
+  "long_sequence_strategy_name": null,
+  "long_sequence_strategy_type": null,
+  "max_position_embeddings": 4096,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 32,
+  "pad_token_id": 0,
+  "paddlenlp_version": "3.0.0b4",
+  "refined_recompute": {},
+  "rms_norm_eps": 1e-06,
+  "rope_scaling_factor": 1.0,
+  "rope_scaling_type": null,
+  "rope_theta": 10000.0,
+  "seq_length": 2048,
+  "sequence_parallel": true,
+  "tensor_parallel_degree": 4,
+  "tie_word_embeddings": false,
+  "use_fast_layer_norm": false,
+  "use_flash_attention": true,
+  "use_flash_attention_for_generation": false,
+  "use_last_token_for_generation": false,
+  "use_long_sequence_strategies": false,
+  "vocab_size": 64000
+}
+
+[32m[2025-09-28 14:35:31,020] [    INFO][0m - We are using <class 'paddlenlp.transformers.llama.modeling.LlamaForCausalLM'> to load 'baichuan-inc/Baichuan-7B'.[0m
+[32m[2025-09-28 14:35:31,021] [    INFO][0m - Loading weights file from cache at /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/model_state.pdparams[0m
+[32m[2025-09-28 14:37:12,038] [    INFO][0m - Starting to convert orignal state_dict to tensor parallel state_dict.[0m
+[32m[2025-09-28 14:37:28,053] [    INFO][0m - Loaded weights file from disk, setting weights to model.[0m
+[32m[2025-09-28 14:37:29,320] [    INFO][0m - All model checkpoint weights were used when initializing LlamaForCausalLM.
+[0m
+[32m[2025-09-28 14:37:29,320] [    INFO][0m - All the weights of LlamaForCausalLM were initialized from the model checkpoint at baichuan-inc/Baichuan-7B.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use LlamaForCausalLM for predictions without further training.[0m
+[32m[2025-09-28 14:37:29,322] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-7B/generation_config.json[0m
+gradient_checkpointing_enable not available for this model
+searching for causual dataset, build_indices=False, share_folder False, check_rank_flag False
+build success
+searching for causual dataset, build_indices=False, share_folder False, check_rank_flag False
+build success
+searching for causual dataset, build_indices=False, share_folder False, check_rank_flag False
+build success
+[32m[2025-09-28 14:37:35,784] [    INFO][0m - Sample data for train mode.[0m
+[32m[2025-09-28 14:37:35,809] [    INFO][0m - ouer avec des queues de cerises. Aussi, que l' on délègue le travail législatif technique à un comité ad hoc ne constitue pas pour nous un problème a priori. Les chefs ne font pas le travail des secrétaires et les secrétaires ne font pas celui des chefs. Dans la procédure de codécision, le Parlement européen et le Conseil sont les chefs, et tous les autres, des secrétaires. Cela n' affecte cependant en rien l' exigence que le Parlement a formulée en termes clairs par le mécanisme "call back". Le Parlement doit disposer d' un droit juridiquement obligatoire de renvoyer une question pour examen si les choses évoluent dans la mauvaise direction.
+Le Parlement européen n' est pas la seule institution à vouloir ainsi assurer ses arrières, le Conseil lui aussi a fait part de son besoin de garantir sa position par la clause dite "clause aérosol". Un tel système, qui prend en considération les préoccupations du Parlement européen aussi bien que du Conseil, doit également être mis en place sur la base du rapport Lamfalussy.
+
+Bolkestein
+Avant de commencer, je voudrais revenir sur une série d' éléments qui ont été soulevés cet après-midi.
+Premier point, M. von Wogau a déclaré qu' il était favorable à l' utilisation de règlements et à la procédure accélérée. Je me range à son avis. Il est certain que l'adoption de règlements et qu'une procédure accélérée permettraient effectivement d' accélérer la législation. M. von Wogau a suggéré d' utiliser un fonds de pension en tant que projet pilote pour montrer la rapidité avec laquelle ces procédures pouvaient être utilisées. Il est un fait que la Commission aimerait que la directive sur les fonds de pension devienne rapidement une réalité.
+Toutefois, certains articles du Traité ayant trait au marché intérieur prévoient des directives et non des règlements. Naturellement, nous devons rester dans le cadre du Traité. Aussi, lorsque le Traité parle de directives, nous ne pouvons pas utiliser des règlements. Mais je suis d'accord avec le Parlement pour dire que les règlements donnent généralement, mais pas toujours, des résultats plus rapides que les directives.
+M. Goebbels a demandé si les nouvelles procédures permettraient de légiférer plus vite. Comme je l'ai expliqué, c'est bien le cas. En outre, la procédure de comitologie prévoit des délais courts, ce qui accélèrerait du même coup l' ensemble du processus. M. Goebbels a ensuite demandé si le comité des valeurs mobilières serait composé de secrétaires d' État. Je crains de ne pas pouvoir répondre à cette question. Ce comité se compose de délégués venus de divers États membres, et c' est à eux que revient le choix de leurs représentants. Je ne peux donc pas m' avancer là-dessus. Comme je l' ai dit, les États membres nommeront leurs propres représentants. Ce qui est important, c' est que ces représentants fassent preuve d' un véritable esprit européen, qu' il soient prêts à travailler en étroite collaboration et qu' il soient compétents sur le plan technique.
+J' en viens à présent à la question de la transparence, qui a été soulevée par une série de députés européens. Je suis d' accord avec toutes les personnes qui ont souligné l' importance de la transparence tout au long de la procédure législative. M. Lamfalussy et ses collègues n' ont pas manqué de l' évoquer dans leur rapport. La Commission est tout à fait d' accord.
+M. Herzog a déclaré qu' il s' agissait d' une procédure intergouvernementale lourde et non un régulateur européen unique. Les procédures décrites dans le rapport ne sont pas intergouvernementales. Par exemple, le comité des valeurs mobilières, qui revêt une grande importance à cet égard, ne sera pas un groupe de travail dépendant du Conseil. Ce sera un comité de réglementation conforme à la définition donnée dans la décision sur la comitologie de 1999 et qui sera présidé par la Commission. Il ne s' agira donc pas d' un comité intergouvernemental. La décision du comité Lamfalussy de ne pas proposer la mise en place d'un régulateur européen unique à ce stade est le résultat d' une procédure de consultation complète et minutieuse. Comme l'indique le rapport, il sera peut-être nécessaire d'envisager un régulateur unique lors de la révision générale de la procédure en 2004 au cas où la procédure proposée actuellement ne serait pas satisfaisante, mais pas avant.
+Permettez-moi à présent de répondre à quelques points soulevés ce soir. Je remercie Mme Villiers et M. Medina Ortega pour la gentillesse de leur propos, même s' il est tout à fait naturel pour moi d' être présent ici lorsqu' un sujet relevant de mes compétences est à l' ordre du jour.
+M. Medina Ortega a soulevé, à juste titre, la complexité de la législation de l' Union européenne. En temps normal, il y a un gouvernement et un parlement. Mais l'Union fonctionne autour d'un échange triangulaire entre la Commission, le Parlement et le Conseil, ce qui rend la situation plus difficile. Le fait qu' il y ait 15 États membres complique encore la procédure. M. Medina Ortega a comparé le système utilisé pour le traitement des mesures d' exécution dans le cadre de la procédure de comitologie à un cheval dessiné par un comité, en d'autres termes à un chameau. Il est vrai qu' il y avait un comité, le comité Lamfalussy. Mais toute l' idée d' une procédure de comitologie est d' accélérer la mise en uvre des mesures. C' est l'objectif que je poursuis aussi.
+Je dois toutefois dire que la question du droit dérivé est très importante. Dans de nombreux États membres, comme l' Allemagne et les Pays-Bas, le droit dérivé est traité dans le cadre d'une procédure distincte. L' Union européenne n' en dispose pas. Le Traité ne prévoit rien de tel. Le Parlement, le Conseil et la Commission feraient bien de réfléchir à l'élaboration d'un système à part entière de traitement du droit dérivé. Vu que toute la procédure fera l' objet d' une révision en 2004, esp[0m
+[32m[2025-09-28 14:37:35,810] [    INFO][0m - Sample data for valid mode.[0m
+[32m[2025-09-28 14:37:35,834] [    INFO][0m - to facilitate motor relearning and neuroplasticity, especially for chronic stroke patients with more than six-month brain injury \[[@CR3]\].
+
+Neuromuscular electrical stimulation (NMES) utilizes short electrical pulses to activate the peripheral nerves and to induce peripheral limb movement by modulating neuron hyperpolarization or depolarization \[[@CR4]\]. For stroke survivors, their spinal motor neurons are intact and excitable despite cortical impairments. NMES has been extensively applied in motor recovery of various neurological disorders, such as stroke \[[@CR5]\], spinal cord injury \[[@CR6]\], cerebral palsy \[[@CR7]\], and so forth. Lower limb locomotion is indispensable for the daily life of human beings. NMES has also been applied in lower limb rhythmic gait training for hemiplegic patients \[[@CR8]\]. Nevertheless, it is challenging for stroke patients with severe motor impairments to support themselves, maintain balance, and walk coordinately. Stationary pedaling might be a suitable alternative as pedaling and walking share similar activation patterns of muscle groups \[[@CR9]\]. Synchronized NMES and pedaling have been investigated for stroke survivors. It was demonstrated that NMES pedaling enhanced lower limb motor functions for stroke patients, and improved muscle activation and symmetrical involvement \[[@CR10], [@CR11]\].
+
+Despite the muscular changes, NMES might also activate afferent sensory input to the central motoneurons and facilitate motor relearning of cortico-spinal excitability by modulating the synaptic neuron properties \[[@CR12]\]. NMES results in plastic changes within cortical motor structures \[[@CR13]\] and further promotes neuroplasticity for stroke survivors \[[@CR14], [@CR15]\]. fMRI study also confirmed the functional changes of the sensorimotor cortex in voluntary plantar flexion tasks with NMES \[[@CR16]\]. The cortical event-related desynchronization patterns during lower limb movement with NMES were similar to that of active movement instead of passive movement \[[@CR17]\]. The beta band cortico-muscular coherence was modulated by peripheral stimulation \[[@CR18], [@CR19]\]. Moreover, after 8-weeks combined NMES and motor training for stroke patients, the cortico-muscular coherence in the NMES group was significantly higher when compared with the control group \[[@CR20]\]. However, these studies investigated pre- and post-NMES difference considering mainly static or semi-static locomotion activities such as isometric contraction, so the functional role of NMES in complex dynamic activities like pedaling was still rarely explored. NMES in dynamic movement environment might help understand neuromuscular control mechanisms during simultaneous electrical stimulation in the physical world and might contribute to NMES-based clinical applications. Conventional channel level EEG analysis cannot identify locally coherent cortical field activities from the scalp EEG signals, which are easily influenced by artifacts, volume conduction, and other non-brain signals \[[@CR21]\]. Blind-source separation strategies like independent component analysis could effectively remove non-physiological artifacts and decrease the volume conduction effects \[[@CR22], [@CR23]\].
+
+Previous studies have shed light on the specific cortical regions involved in different rhythmic movement tasks with electroencephalogram (EEG) \[[@CR24], [@CR25]\], the time-frequency cortical response patterns of active or passive movement \[[@CR24]\], and also the interaction between EEG and electromyography (EMG) signals \[[@CR26]\]. As far as we know, few studies explored the NMES modulatory effects in dynamic movement. It is shown that NMES pedaling induced reactivation of sensorimotor functions for incomplete spinal cord injury patients \[[@CR27]\]. However, the analysis from the aspect of cortical and muscular interaction remains limited, understanding the neuromuscular control process might promote poststroke rehabilitation \[[@CR28]\]. Cortico-muscular coupling has been probed in acute, subacute, and chronic stroke patients \[[@CR29]\], and might serve as a neurophysiological measure of functional relevant contribution of reorganized cortical area to motor recovery \[[@CR30]\]. It is pointed out that human ascending afferent feedback pathways also contribute to cortico-muscular coupling, not just descending pathways \[[@CR31]\]. Directed cortico-muscular coupling illustrated causality relationship within the sensorimotor loops, can reflect not only the motor commands of descending pathways, but also the ascending sensory pathways from muscle to the brain \[[@CR32], [@CR33]\]. Such descending and ascending pathway indicate respectively motor and sensory feedback integration within the motor control process \[[@CR34]\]. The parallel recovery of both sensory and motor system is critical for functional recovery after stroke \[[@CR35]\]. Manipulation of peripheral neural pathways could modulate human cortico-muscular coupling \[[@CR36]\] and reflex regulation during phasic leg cycling activities for spinal cord injury patients \[[@CR37]\]. Additionally, NMES induced increased directed causality from the primary motor cortex to the primary somatosensory cortex \[[@CR38]\].
+
+Nevertheless, it remains an open question for how NMES modulates the closed-loop sensorimotor control process for healthy subjects and stroke patients. Understanding the functional role of NMES in directional cortico-muscular coupling might help explain the pathway-specific modulatory effects of NMES in neuroplasticity and the closed-loop motor control process \[[@CR39]\]. For healthy subjects, NMES above the motor threshold tended to increase the excitability of the corticomotor pathway \[[@CR40]\]. Moreover, the voluntary movement involvement with NMES can promote larger cortical excitability than the stimulation alone, which was evidenced by motor evoked potentials (MEPs) \[[@CR41]\].
+
+In this study, the short-term, within-session cortico-muscular contribution during active, passive, and sensory-level NMES pedaling sessions are analyzed and compared for both healthy and chronic stroke subjects with moderate lower limb functions. We hypothesized that NMES on the paretic lower limb could modulate directed cortico-muscular coupling during rhythmic pedaling, and the cortico-muscular coupling during NMES pedaling might be similar to that of active pedaling. But the modulatory effects could be different between healthy subjects and chronic stroke survivors.
+
+Methods {#Sec2}
+=======
+
+Subjects {#Sec3}
+--------
+
+Sixteen chronic stroke survivors with moderate lower extremity motor functions were randomly a large pool of stroke subjects considering the subjects' and experimental schedules. Clinical assessments were conducted by well-trained assessors who were blinded to the whole experiment settings. Demographic information is shown in Table [1](#Tab1){ref-type="table"}. All stroke subjects experienced a first-ever unilateral stroke (9 females; age: 58.5 ± 10.3 years; time since stroke: 5.5 ± 3.6 years; FMA-LM motor function score: 22.0 ± 4.4, range: 14-28, full mark: 34; affected leg side: 8 right; ischemic: 10), lesion site information was retrieved from clinical records. Additionally, twelve healthy subjects (all male, age: 25.4 ± 5.1 years) participated in the study. No history of neuromuscular disorders or lower limb injury within the recent two years was reported for both the healthy and stroke survivors. Table 1Demographic information of the subjectsStrokeHealthySubjectAgeGenderTSSTypeFMA-LEAffectedLesion SiteSubjectAgeGender159F7.3H24RCortical L1722M259F6.3H20RSubcortical L1820M360F7.4I25RSub[0m
+[32m[2025-09-28 14:37:35,835] [    INFO][0m - Sample data for test mode.[0m
+[32m[2025-09-28 14:37:35,858] [    INFO][0m - EdmPathItem struct {
+	// Nexthop
+	Address string `protobuf:"bytes,1,opt,name=address" json:"address,omitempty"`
+	// Infosource
+	InformationSource string `protobuf:"bytes,2,opt,name=information_source,json=informationSource" json:"information_source,omitempty"`
+	// V6 nexthop
+	V6Nexthop string `protobuf:"bytes,3,opt,name=v6_nexthop,json=v6Nexthop" json:"v6_nexthop,omitempty"`
+	// Interface Name
+	InterfaceName string `protobuf:"bytes,4,opt,name=interface_name,json=interfaceName" json:"interface_name,omitempty"`
+	// Metrics
+	Metric uint32 `protobuf:"varint,5,opt,name=metric" json:"metric,omitempty"`
+	// Load Metrics
+	LoadMetric uint32 `protobuf:"varint,6,opt,name=load_metric,json=loadMetric" json:"load_metric,omitempty"`
+	// Flags extended to 64 bits
+	Flags64 uint64 `protobuf:"varint,7,opt,name=flags64" json:"flags64,omitempty"`
+	// Flags
+	Flags uint32 `protobuf:"varint,8,opt,name=flags" json:"flags,omitempty"`
+	// Private Flags
+	PrivateFlags uint32 `protobuf:"varint,9,opt,name=private_flags,json=privateFlags" json:"private_flags,omitempty"`
+	// Looping path
+	Looped bool `protobuf:"varint,10,opt,name=looped" json:"looped,omitempty"`
+	// Nexthop tableid
+	NextHopTableId uint32 `protobuf:"varint,11,opt,name=next_hop_table_id,json=nextHopTableId" json:"next_hop_table_id,omitempty"`
+	// VRF Name of the nh table
+	NextHopVrfName string `protobuf:"bytes,12,opt,name=next_hop_vrf_name,json=nextHopVrfName" json:"next_hop_vrf_name,omitempty"`
+	// NH table name
+	NextHopTableName string `protobuf:"bytes,13,opt,name=next_hop_table_name,json=nextHopTableName" json:"next_hop_table_name,omitempty"`
+	// NH afi
+	NextHopAfi uint32 `protobuf:"varint,14,opt,name=next_hop_afi,json=nextHopAfi" json:"next_hop_afi,omitempty"`
+	// NH safi
+	NextHopSafi uint32 `protobuf:"varint,15,opt,name=next_hop_safi,json=nextHopSafi" json:"next_hop_safi,omitempty"`
+	// Label associated with this path
+	RouteLabel uint32 `protobuf:"varint,16,opt,name=route_label,json=routeLabel" json:"route_label,omitempty"`
+	// Tunnel ID associated with this path
+	TunnelId uint32 `protobuf:"varint,17,opt,name=tunnel_id,json=tunnelId" json:"tunnel_id,omitempty"`
+	// Path id of this path
+	Pathid uint32 `protobuf:"varint,18,opt,name=pathid" json:"pathid,omitempty"`
+	// Path id of this path's backup
+	BackupPathid uint32 `protobuf:"varint,19,opt,name=backup_pathid,json=backupPathid" json:"backup_pathid,omitempty"`
+	// Refcnt of backup
+	RefCntOfBackup uint32 `protobuf:"varint,20,opt,name=ref_cnt_of_backup,json=refCntOfBackup" json:"ref_cnt_of_backup,omitempty"`
+	// Number of extended communities
+	NumberOfExtendedCommunities uint32 `protobuf:"varint,21,opt,name=number_of_extended_communities,json=numberOfExtendedCommunities" json:"number_of_extended_communities,omitempty"`
+	// MVPN attribute present
+	MvpnPresent bool `protobuf:"varint,22,opt,name=mvpn_present,json=mvpnPresent" json:"mvpn_present,omitempty"`
+	// Path RT present
+	PathrtPresent           bool `protobuf:"varint,23,opt,name=pathrt_present,json=pathrtPresent" json:"pathrt_present,omitempty"`
+	VrfimportrtPresent      bool `protobuf:"varint,24,opt,name=vrfimportrt_present,json=vrfimportrtPresent" json:"vrfimportrt_present,omitempty"`
+	SourceasrtPresent       bool `protobuf:"varint,25,opt,name=sourceasrt_present,json=sourceasrtPresent" json:"sourceasrt_present,omitempty"`
+	SourcerdPresent         bool `protobuf:"varint,26,opt,name=sourcerd_present,json=sourcerdPresent" json:"sourcerd_present,omitempty"`
+	SegmentedNexthopPresent bool `protobuf:"varint,27,opt,name=segmented_nexthop_present,json=segmentedNexthopPresent" json:"segmented_nexthop_present,omitempty"`
+	// NHID associated with this path
+	NextHopId uint32 `protobuf:"varint,28,opt,name=next_hop_id,json=nextHopId" json:"next_hop_id,omitempty"`
+	// NHID references
+	NextHopIdRefcount uint32 `protobuf:"varint,29,opt,name=next_hop_id_refcount,json=nextHopIdRefcount" json:"next_hop_id_refcount,omitempty"`
+	// OSPF area associated with the path
+	OspfAreaId string `protobuf:"bytes,30,opt,name=ospf_area_id,json=ospfAreaId" json:"ospf_area_id,omitempty"`
+	// Remote backup node address
+	RemoteBackupAddr []*Ipv6RibEdmAddr `protobuf:"bytes,31,rep,name=remote_backup_addr,json=remoteBackupAddr" json:"remote_backup_addr,omitempty"`
+	// Path has a label stack
+	HasLabelstk bool `protobuf:"varint,32,opt,name=has_labelstk,json=hasLabelstk" json:"has_labelstk,omitempty"`
+	// Number of labels in stack
+	NumLabels uint32 `protobuf:"varint,33,opt,name=num_labels,json=numLabels" json:"num_labels,omitempty"`
+	// Labels for this path
+	Labelstk []uint32 `protobuf:"varint,34,rep,packed,name=labelstk" json:"labelstk,omitempty"`
+	// binding Label for this path
+	BindingLabel uint32 `protobuf:"varint,35,opt,name=binding_label,json=bindingLabel" json:"binding_label,omitempty"`
+	// Fib nhid encap id
+	NhidFeid uint64 `protobuf:"varint,36,opt,name=nhid_feid,json=nhidFeid" json:"[0m
+[32m[2025-09-28 14:37:35,860] [    INFO][0m - The global seed is set to 46, local seed is set to 58 and random seed is set to 42.[0m
+[32m[2025-09-28 14:37:35,892] [    INFO][0m - max_steps is given, it will override any value given in num_train_epochs[0m
+[32m[2025-09-28 14:37:35,893] [    INFO][0m - Using half precision[0m
+[35m[2025-09-28 14:37:35,921] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 14:37:35,921] [   DEBUG][0m -     Training Configuration Arguments    [0m
+[35m[2025-09-28 14:37:35,921] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 14:37:35,921] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 14:37:35,921] [   DEBUG][0m - _no_sync_in_gradient_accumulation: True[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - adam_beta1                    : 0.9[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - adam_beta2                    : 0.999[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - adam_epsilon                  : 1e-08[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - amp_custom_black_list         : None[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - amp_custom_white_list         : None[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - amp_master_grad               : False[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - auto_parallel_resume_form_hybrid_parallel: False[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - autotuner_benchmark           : False[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - bf16                          : True[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - bf16_full_eval                : False[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - ckpt_quant_stage              : O0[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - context_parallel_degree       : 1[0m
+[35m[2025-09-28 14:37:35,922] [   DEBUG][0m - count_trained_tokens          : False[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - current_device                : iluvatar_gpu:6[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - data_parallel_config          : [0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - data_parallel_degree          : 1[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - data_parallel_rank            : 0[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - dataloader_drop_last          : False[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - dataloader_num_workers        : 16[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - dataset_rank                  : 1[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - dataset_world_size            : 3[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - ddp_find_unused_parameters    : None[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - decay_steps                   : 1000[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - device                        : iluvatar_gpu[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - disable_tqdm                  : True[0m
+[35m[2025-09-28 14:37:35,923] [   DEBUG][0m - distributed_dataloader        : True[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - do_eval                       : True[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - do_export                     : False[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - do_predict                    : True[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - do_train                      : True[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - enable_auto_parallel          : False[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - enable_linear_fused_grad_add  : False[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - eval_accumulation_steps       : None[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - eval_batch_size               : 2[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - eval_iters                    : 10[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - eval_steps                    : 500[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - evaluation_strategy           : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - expert_max_capacity           : 4294967296[0m
+[35m[2025-09-28 14:37:35,924] [   DEBUG][0m - expert_min_capacity           : 1[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - expert_parallel_degree        : 1[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - expert_tensor_parallel_degree : 1[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - flatten_param_grads           : False[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - force_reshard_pp              : False[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - fp16                          : False[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - fp16_full_eval                : False[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - fp16_opt_level                : O2[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - fuse_sequence_parallel_allreduce: False[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - gradient_accumulation_steps   : 8[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - greater_is_better             : None[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - hybrid_parallel_topo_order    : pp_first[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - ignore_data_skip              : False[0m
+[35m[2025-09-28 14:37:35,925] [   DEBUG][0m - ignore_load_lr_and_optim      : False[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - ignore_save_lr_and_optim      : False[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - label_names                   : None[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - lazy_data_processing          : True[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - learning_rate                 : 3e-05[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - load_best_model_at_end        : False[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - load_sharded_model            : False[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - local_process_index           : 4[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - local_rank                    : 4[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - log_level                     : -1[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - log_level_replica             : -1[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - log_on_each_node              : True[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - logging_dir                   : /data/linyujie/PaddleNLP/postpretrain/baichuan7b_ts/runs/Sep28_14-35-27_TG150-worker10[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - logging_first_step            : False[0m
+[35m[2025-09-28 14:37:35,926] [   DEBUG][0m - logging_steps                 : 1[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - logging_strategy              : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - logical_process_index         : 4[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - lr_end                        : 1e-07[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - lr_scheduler_type             : SchedulerType.LINEAR[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - max_evaluate_steps            : -1[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - max_grad_norm                 : 1.0[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - max_steps                     : 1000[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - metric_for_best_model         : None[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - metrics_output_path           : None[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - min_learning_rate             : 3e-06[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - minimum_eval_times            : None[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - no_cuda                       : False[0m
+[35m[2025-09-28 14:37:35,927] [   DEBUG][0m - no_recompute_layers           : None[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - num_cycles                    : 0.5[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - num_train_epochs              : 1.0[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - offload_optim                 : False[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - offload_recompute_inputs      : False[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - optim                         : OptimizerNames.ADAMW[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - optimizer_name_suffix         : tp00_shard01[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - ordered_save_group_size       : 0[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - output_dir                    : /data/linyujie/PaddleNLP/postpretrain/baichuan7b_ts[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - output_signal_dir             : /data/linyujie/PaddleNLP/postpretrain/baichuan7b_ts[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - overwrite_output_dir          : False[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - pad_token_id                  : 0[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - past_index                    : -1[0m
+[35m[2025-09-28 14:37:35,928] [   DEBUG][0m - pdc_download_ckpt             : False[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - pdc_download_timeout          : 300[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - per_device_eval_batch_size    : 2[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - per_device_train_batch_size   : 2[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - pipeline_parallel_config      : [0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - pipeline_parallel_degree      : 1[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - pipeline_parallel_rank        : 0[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - power                         : 1.0[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - pp_recompute_interval         : 1[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - prediction_loss_only          : False[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - process_index                 : 4[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - recompute                     : False[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - recompute_granularity         : full[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - recompute_use_reentrant       : False[0m
+[35m[2025-09-28 14:37:35,929] [   DEBUG][0m - refined_recompute             : {}[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - release_grads                 : False[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - remove_unused_columns         : True[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - report_to                     : ['visualdl'][0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - resume_from_checkpoint        : None[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - run_name                      : /data/linyujie/PaddleNLP/postpretrain/baichuan7b_ts[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - save_on_each_node             : False[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - save_sharded_model            : False[0m
+[35m[2025-09-28 14:37:35,930] [   DEBUG][0m - save_sharding_stage1_model_include_freeze_params: False[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - save_steps                    : 500[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - save_strategy                 : IntervalStrategy.STEPS[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - save_total_limit              : 100[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - scale_loss                    : 32768[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - seed                          : 42[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - sep_parallel_degree           : 1[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - sequence_parallel             : True[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - sequence_parallel_config      : [0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - sharding                      : [<ShardingOption.SHARD_OP: 'stage1'>][0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - sharding_comm_buffer_size_MB  : -1[0m
+[35m[2025-09-28 14:37:35,931] [   DEBUG][0m - sharding_degree               : -1[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - sharding_parallel_config      : [0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - sharding_parallel_degree      : 3[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - sharding_parallel_mesh_dimension: dp[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - sharding_parallel_rank        : 1[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_load_dataset           : True[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_load_sharding_stage1_model: False[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_log                    : False[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_save                   : False[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_save_model_state       : False[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_save_model_with_tensor_fusion: False[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - should_save_sharding_stage1_model: False[0m
+[35m[2025-09-28 14:37:35,932] [   DEBUG][0m - skip_data_intervals           : None[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - skip_memory_metrics           : True[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - skip_profile_timer            : True[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - split_inputs_sequence_dim     : True[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - tensor_parallel_config        : [0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - tensor_parallel_degree        : 4[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - tensor_parallel_output        : True[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - tensor_parallel_rank          : 0[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - test_iters                    : 100[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - to_static                     : False[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - train_batch_size              : 2[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - unified_checkpoint            : False[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - unified_checkpoint_config     : [0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - use_async_save                : False[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - use_expert_parallel           : False[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - use_flash_attention           : True[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - use_fused_dropout_add         : False[0m
+[35m[2025-09-28 14:37:35,933] [   DEBUG][0m - use_fused_linear              : False[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - use_fused_linear_cross_entropy: False[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - use_fused_rms_norm            : False[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - use_fused_rope                : False[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - use_hybrid_parallel           : True[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - virtual_pp_degree             : 1[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - wandb_api_key                 : None[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - wandb_http_proxy              : None[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - warmup_ratio                  : 0.01[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - warmup_steps                  : 30[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - weight_decay                  : 0.01[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - weight_name_suffix            : tp00[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - world_size                    : 12[0m
+[35m[2025-09-28 14:37:35,934] [   DEBUG][0m - [0m
+[32m[2025-09-28 14:37:35,934] [    INFO][0m - Starting training from resume_from_checkpoint : None[0m
+[32m[2025-09-28 14:37:35,943] [    INFO][0m - Training using DistDataLoader.[0m
+[2025-09-28 14:37:35,948] [    INFO] tensor_parallel.py:34 - start broadcast mp parameters
+[2025-09-28 14:37:36,107] [    INFO] tensor_parallel.py:42 - start broadcast sharding parameters
+[2025-09-28 14:37:36,625] [    INFO] tensor_parallel.py:57 - mp's parameters is ready
+[2025-09-28 14:37:36,626] [    INFO] tensor_parallel.py:34 - start broadcast mp parameters
+[2025-09-28 14:37:36,629] [    INFO] tensor_parallel.py:42 - start broadcast sharding parameters
+[2025-09-28 14:37:36,960] [    INFO] tensor_parallel.py:57 - mp's parameters is ready
+[2025-09-28 14:37:36,960] [    INFO] dygraph_sharding_optimizer.py:75 - init DygraphShardingOptimizer
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/fleet/meta_optimizers/dygraph_optimizer/dygraph_sharding_optimizer.py:113: UserWarning: nccl reduce_avg requires paddle compiled with cuda and nccl>=2.10.0, please check compilation setups.
+  warnings.warn(
+[2025-09-28 14:37:36,962] [ WARNING] hybrid_parallel_optimizer.py:327 - While using ClipGradByGlobalNorm in TensorParallel, PipelineParallel or Sharding, the grad clip of original optimizer will be changed.
+[32m[2025-09-28 14:37:36,962] [    INFO][0m - [timelog] checkpoint loading time: 0.00s (2025-09-28 14:37:36) [0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m - ***** Running training *****[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Num examples = 151,201,998[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Num Epochs = 1[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Instantaneous batch size per device = 2[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Total train batch size (w. parallel, distributed & accumulation) = 48[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Gradient Accumulation steps = 8[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Total optimization steps = 1,000[0m
+[32m[2025-09-28 14:37:36,962] [    INFO][0m -   Total num train samples = 48,000[0m
+[35m[2025-09-28 14:37:36,964] [   DEBUG][0m -   Number of trainable parameters = 1,750,339,584 (per device)[0m
+[35m[2025-09-28 14:37:36,970] [   DEBUG][0m -   Number of trainable parameters = 7,001,358,336 (all devices, roughly)[0m
+W0928 14:37:37.384385 2120721 multiply_fwd_func.cc:80] got different data type, run type promotion automatically, this may cause data type been changed.
+[32m[2025-09-28 16:31:56,736] [    INFO][0m - Eval using DistDataLoader.[0m
+[32m[2025-09-28 16:31:56,737] [    INFO][0m - ***** Running Evaluation *****[0m
+[32m[2025-09-28 16:31:56,737] [    INFO][0m -   Num examples = 7939139[0m
+[32m[2025-09-28 16:31:56,737] [    INFO][0m -   Total prediction steps = 10[0m
+[32m[2025-09-28 16:31:56,737] [    INFO][0m -   Pre device batch size = 2[0m
+[32m[2025-09-28 16:31:56,737] [    INFO][0m -   Total Batch size = 6[0m
+[32m[2025-09-28 16:32:13,175] [    INFO][0m - Saving optimizer files.[0m
+[32m[2025-09-28 16:33:13,925] [    INFO][0m - [timelog] checkpoint saving time: 68.73s (2025-09-28 16:33:13) [0m
+[32m[2025-09-28 18:27:52,282] [    INFO][0m - ***** Running Evaluation *****[0m
+[32m[2025-09-28 18:27:52,283] [    INFO][0m -   Num examples = 7939139[0m
+[32m[2025-09-28 18:27:52,283] [    INFO][0m -   Total prediction steps = 10[0m
+[32m[2025-09-28 18:27:52,283] [    INFO][0m -   Pre device batch size = 2[0m
+[32m[2025-09-28 18:27:52,283] [    INFO][0m -   Total Batch size = 6[0m
+[32m[2025-09-28 18:28:06,788] [    INFO][0m - Saving optimizer files.[0m
+[32m[2025-09-28 18:29:29,442] [    INFO][0m - [timelog] checkpoint saving time: 90.26s (2025-09-28 18:29:29) [0m
+[32m[2025-09-28 18:29:29,443] [    INFO][0m - 
+Training completed. 
+[0m
+[32m[2025-09-28 18:29:41,391] [    INFO][0m - Test using DistDataLoader.[0m
+[32m[2025-09-28 18:29:41,392] [    INFO][0m - ***** Running Prediction *****[0m
+[32m[2025-09-28 18:29:41,392] [    INFO][0m -   Num examples = 157564[0m
+[32m[2025-09-28 18:29:41,392] [    INFO][0m -   Total prediction steps = 26261[0m
+[32m[2025-09-28 18:29:41,392] [    INFO][0m -   Pre device batch size = 2[0m
+[32m[2025-09-28 18:29:41,392] [    INFO][0m -   Total Batch size = 6[0m
+[35m[2025-09-28 23:34:04,665] [   DEBUG][0m - [0m
+Effective Tokens per second: 7065.89
+ips: 7065.89 tokens/s

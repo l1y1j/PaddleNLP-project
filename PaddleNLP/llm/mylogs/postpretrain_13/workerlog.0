@@ -1,0 +1,641 @@
+I1016 16:37:32.260509 3987364 init.cc:238] ENV [CUSTOM_DEVICE_ROOT]=/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device
+I1016 16:37:32.260540 3987364 init.cc:146] Try loading custom device libs from: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I1016 16:37:32.376637 3987364 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so
+I1016 16:37:32.376659 3987364 custom_device_load.cc:58] Skipped lib [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so]: no custom engine Plugin symbol in this lib.
+I1016 16:37:32.380571 3987364 custom_kernel.cc:68] Succeed in loading 314 custom kernel(s) from loaded lib(s), will be used like native ones.
+I1016 16:37:32.380740 3987364 init.cc:158] Finished in LoadCustomDevice with libs_path: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I1016 16:37:32.380765 3987364 init.cc:244] CustomDevice: iluvatar_gpu, visible devices count: 1
+/usr/local/corex-4.3.0.20250616/lib64/python3/dist-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[33m[2025-10-16 16:37:34,517] [ WARNING][0m - evaluation_strategy reset to IntervalStrategy.STEPS for do_eval is True. you can also set evaluation_strategy='epoch'.[0m
+[2025-10-16 16:37:34,517] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+I1016 16:37:34.518858 3987364 tcp_utils.cc:185] The server starts to listen on IP_ANY:43799; setting synclog to 2048
+I1016 16:37:34.518998 3987364 tcp_utils.cc:134] Successfully connected to 10.1.114.10:43799
+[2025-10-16 16:37:37,568] [    INFO] topology.py:525 - Total 12 pipe comm group(s) create successfully!
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/communication/group.py:145: UserWarning: Current global rank 0 is not in group _default_pg10
+  warnings.warn(
+[2025-10-16 16:37:37,583] [    INFO] topology.py:525 - Total 12 data comm group(s) create successfully!
+[2025-10-16 16:37:37,584] [    INFO] topology.py:525 - Total 3 model comm group(s) create successfully!
+[2025-10-16 16:37:37,584] [    INFO] topology.py:525 - Total 4 sharding comm group(s) create successfully!
+[2025-10-16 16:37:37,584] [    INFO] topology.py:439 - HybridParallelInfo: rank_id: 0, mp_degree: 4, sharding_degree: 3, pp_degree: 1, dp_degree: 1, sep_degree: 1, mp_group: [0, 1, 2, 3],  sharding_group: [0, 4, 8], pp_group: [0], dp_group: [0], sep:group: None, check/clip group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+[32m[2025-10-16 16:37:37,585] [    INFO][0m -     +==============================================================================+
+    |                                                                              |
+    |                         DistributedStrategy Overview                         |
+    |                                                                              |
+    +==============================================================================+
+    |                        a_sync=True <-> a_sync_configs                        |
+    +------------------------------------------------------------------------------+
+    |                               k_steps                    -1                  |
+    |                     max_merge_var_num                    1                   |
+    |                       send_queue_size                    16                  |
+    |               independent_recv_thread                  False                 |
+    |         min_send_grad_num_before_recv                    1                   |
+    |                      thread_pool_size                    1                   |
+    |                       send_wait_times                    1                   |
+    |               runtime_split_send_recv                  False                 |
+    |                        launch_barrier                   True                 |
+    |             heter_worker_device_guard                   cpu                  |
+    |                        lr_decay_steps                    10                  |
+    |                            use_ps_gpu                    0                   |
+    |                         use_gpu_graph                    0                   |
+    +==============================================================================+
+    |                    Environment Flags, Communication Flags                    |
+    +------------------------------------------------------------------------------+
+    |                                  mode                    1                   |
+    |                               elastic                  False                 |
+    |                                  auto                  False                 |
+    |                   sync_nccl_allreduce                   True                 |
+    |                         nccl_comm_num                    1                   |
+    |            use_hierarchical_allreduce                  False                 |
+    |   hierarchical_allreduce_inter_nranks                    1                   |
+    |                       sync_batch_norm                  False                 |
+    |                   fuse_all_reduce_ops                   True                 |
+    |                  fuse_grad_size_in_MB                    32                  |
+    |              fuse_grad_size_in_TFLOPS                   50.0                 |
+    |               cudnn_exhaustive_search                  False                 |
+    |             conv_workspace_size_limit                   512                  |
+    |    cudnn_batchnorm_spatial_persistent                  False                 |
+    |                        fp16_allreduce                  False                 |
+    |               last_comm_group_size_MB                   1.0                  |
+    |                find_unused_parameters                  False                 |
+    |            without_graph_optimization                   True                 |
+    |                 fuse_grad_size_in_num                    8                   |
+    |                 calc_comm_same_stream                  False                 |
+    |                                   asp                  False                 |
+    |                       fuse_grad_merge                  False                 |
+    |                             semi_auto                  False                 |
+    |                            adam_d2sum                  False                 |
+    |                           auto_search                  False                 |
+    |                        heter_ccl_mode                  False                 |
+    |                         is_fl_ps_mode                  False                 |
+    |                      with_coordinator                  False                 |
+    |                            split_data                   True                 |
+    |                  downpour_table_param                    []                  |
+    |                       fs_client_param                                        |
+    +==============================================================================+
+    |                                Build Strategy                                |
+    +------------------------------------------------------------------------------+
+    |              fuse_elewise_add_act_ops                  False                 |
+    |                       fuse_bn_act_ops                  False                 |
+    |              fuse_relu_depthwise_conv                  False                 |
+    |                    fuse_broadcast_ops                  False                 |
+    |                fuse_all_optimizer_ops                  False                 |
+    |                        enable_inplace                  False                 |
+    |     enable_backward_optimizer_op_deps                   True                 |
+    |                 cache_runtime_context                  False                 |
+    |                   fuse_bn_add_act_ops                   True                 |
+    |                    enable_auto_fusion                  False                 |
+    |                          enable_addto                  False                 |
+    |              allow_cuda_graph_capture                  False                 |
+    |                       reduce_strategy                    0                   |
+    |                    fuse_gemm_epilogue                  False                 |
+    |                   debug_graphviz_path                                        |
+    |                       fused_attention                  False                 |
+    |                     fused_feedforward                  False                 |
+    |            fuse_dot_product_attention                  False                 |
+    |                          fuse_resunit                  False                 |
+    +==============================================================================+
+[0m
+[32m[2025-10-16 16:37:37,585] [    INFO][0m - The default value for the training argument `--report_to` will change in v5 (from all installed integrations to none). In v5, you will need to use `--report_to all` to get the same behavior as now. You should start updating your code and make this info disappear :-).[0m
+[32m[2025-10-16 16:37:37,586] [    INFO][0m - Both warmup_ratio and warmup_steps given, warmup_steps will override any effect of warmup_ratio during training[0m
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+[2025-10-16 16:37:37,586] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+[2025-10-16 16:37:37,586] [ WARNING] fleet.py:322 - The dygraph parallel environment has been initialized.
+[2025-10-16 16:37:37,586] [ WARNING] fleet.py:350 - The dygraph hybrid parallel environment has been initialized.
+[32m[2025-10-16 16:37:37,588] [    INFO][0m - The global seed is set to 42, local seed is set to 54 and random seed is set to 42.[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - ============================================================[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m -      Model Configuration Arguments      [0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - attention_probs_dropout_prob  : 0.1[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - continue_training             : True[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - fuse_attention_ffn            : None[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - fuse_attention_qkv            : None[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - hidden_dropout_prob           : 0.1[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - model_name_or_path            : baichuan-inc/Baichuan-13B-Base[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - num_hidden_layers             : None[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - tokenizer_name_or_path        : baichuan-inc/Baichuan-13B-Base[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - use_fast_layer_norm           : False[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - [0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - ============================================================[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m -       Data Configuration Arguments      [0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - data_cache                    : None[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - data_impl                     : mmap[0m
+[35m[2025-10-16 16:37:37,589] [   DEBUG][0m - input_dir                     : /home/linyujie/PaddleNLP/data/data[0m
+[35m[2025-10-16 16:37:37,590] [   DEBUG][0m - max_seq_length                : 512[0m
+[35m[2025-10-16 16:37:37,590] [   DEBUG][0m - share_folder                  : False[0m
+[35m[2025-10-16 16:37:37,590] [   DEBUG][0m - skip_warmup                   : True[0m
+[35m[2025-10-16 16:37:37,590] [   DEBUG][0m - split                         : 949,50,1[0m
+[35m[2025-10-16 16:37:37,590] [   DEBUG][0m - [0m
+[33m[2025-10-16 16:37:37,590] [ WARNING][0m - Process rank: 0, device: iluvatar_gpu, world_size: 12, distributed training: True, 16-bits training: True[0m
+[32m[2025-10-16 16:37:37,698] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-13B-Base/config.json[0m
+Final pre-training config: LlamaConfig {
+  "_from_model_config": true,
+  "alibi": true,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "bos_token_id": 1,
+  "dpo_config": null,
+  "dtype": "bfloat16",
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 5120,
+  "immediate_clear_past_key_value": false,
+  "initializer_range": 0.02,
+  "intermediate_size": 13696,
+  "long_sequence_init_args": {},
+  "long_sequence_strategy_name": null,
+  "long_sequence_strategy_type": null,
+  "max_position_embeddings": 4096,
+  "model_type": "llama",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 40,
+  "pad_token_id": 0,
+  "paddlenlp_version": "3.0.0b4",
+  "refined_recompute": {},
+  "rms_norm_eps": 1e-06,
+  "rope_scaling_factor": 1.0,
+  "rope_scaling_type": null,
+  "rope_theta": 10000.0,
+  "seq_length": 512,
+  "sequence_parallel": true,
+  "tensor_parallel_degree": 4,
+  "tie_word_embeddings": false,
+  "use_fast_layer_norm": false,
+  "use_flash_attention_for_generation": false,
+  "use_last_token_for_generation": false,
+  "use_long_sequence_strategies": false,
+  "vocab_size": 64000
+}
+
+[32m[2025-10-16 16:37:37,699] [    INFO][0m - We are using <class 'paddlenlp.transformers.llama.modeling.LlamaForCausalLM'> to load 'baichuan-inc/Baichuan-13B-Base'.[0m
+[32m[2025-10-16 16:37:37,700] [    INFO][0m - Loading weights file from cache at /root/.paddlenlp/models/baichuan-inc/Baichuan-13B-Base/model_state.pdparams[0m
+[32m[2025-10-16 16:40:50,131] [    INFO][0m - Starting to convert orignal state_dict to tensor parallel state_dict.[0m
+[32m[2025-10-16 16:41:42,462] [    INFO][0m - Loaded weights file from disk, setting weights to model.[0m
+[32m[2025-10-16 16:41:43,703] [    INFO][0m - All model checkpoint weights were used when initializing LlamaForCausalLM.
+[0m
+[32m[2025-10-16 16:41:43,703] [    INFO][0m - All the weights of LlamaForCausalLM were initialized from the model checkpoint at baichuan-inc/Baichuan-13B-Base.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use LlamaForCausalLM for predictions without further training.[0m
+[32m[2025-10-16 16:41:43,705] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-13B-Base/generation_config.json[0m
+gradient_checkpointing_enable not available for this model
+ > datasets target sizes (minimum size):
+    train:      600
+    validation: 60
+    test:       300
+ > building dataset index ...
+    reading sizes...
+    reading pointers...
+    reading document index...
+    creating numpy buffer of mmap...
+    creating memory view of numpy buffer...
+ > finished creating indexed dataset in 0.000359 seconds
+    number of documents: 177003790
+ > dataset split:
+    train:
+     document indices in [0, 167976596) total of 167976596 documents
+    validation:
+     document indices in [167976596, 176826786) total of 8850190 documents
+    test:
+     document indices in [176826786, 177003790) total of 177004 documents
+searching for causual dataset, build_indices=True, share_folder False, check_rank_flag True
+ > WARNING: could not find index map files, building the indices on rank 0 ...
+ > only one epoch required, setting separate_last_epoch to False
+ > elasped time to build and save doc-idx mapping (seconds): 11.749578
+    using:
+     number of documents:       167976596
+     number of epochs:          1
+     sequence length:           512
+     total number of samples:   604807993
+ > elasped time to build and save sample-idx mapping (seconds): 14.360247
+ > building shuffle index with split [0, 604807993) and [604807993, 604807993) ...
+ > elasped time to build and save shuffle-idx mapping (seconds): 30.222432
+ > loading doc-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/b51bedd1dead8792d9bf095e4d5e0209_doc_idx.npy
+ > loading sample-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/b51bedd1dead8792d9bf095e4d5e0209_sample_idx.npy
+ > loading shuffle-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/b51bedd1dead8792d9bf095e4d5e0209_shuffle_idx.npy
+    loaded indexed file in 0.207 seconds
+    total number of samples: 604807994
+    total number of epochs: 1
+searching for causual dataset, build_indices=True, share_folder False, check_rank_flag True
+ > WARNING: could not find index map files, building the indices on rank 0 ...
+ > only one epoch required, setting separate_last_epoch to False
+ > elasped time to build and save doc-idx mapping (seconds): 0.454105
+    using:
+     number of documents:       8850190
+     number of epochs:          1
+     sequence length:           512
+     total number of samples:   31756557
+ > elasped time to build and save sample-idx mapping (seconds): 0.585898
+ > building shuffle index with split [0, 31756557) and [31756557, 31756557) ...
+ > elasped time to build and save shuffle-idx mapping (seconds): 1.338886
+ > loading doc-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/605c53854684c16cf527dcafb0014765_doc_idx.npy
+ > loading sample-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/605c53854684c16cf527dcafb0014765_sample_idx.npy
+ > loading shuffle-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/605c53854684c16cf527dcafb0014765_shuffle_idx.npy
+    loaded indexed file in 0.001 seconds
+    total number of samples: 31756558
+    total number of epochs: 1
+searching for causual dataset, build_indices=True, share_folder False, check_rank_flag True
+ > WARNING: could not find index map files, building the indices on rank 0 ...
+ > only one epoch required, setting separate_last_epoch to False
+ > elasped time to build and save doc-idx mapping (seconds): 0.008924
+    using:
+     number of documents:       177004
+     number of epochs:          1
+     sequence length:           512
+     total number of samples:   630256
+ > elasped time to build and save sample-idx mapping (seconds): 0.010739
+ > building shuffle index with split [0, 630256) and [630256, 630256) ...
+ > elasped time to build and save shuffle-idx mapping (seconds): 0.020095
+ > loading doc-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/2239f02ef9b9ddda1d1793457c17c59c_doc_idx.npy
+ > loading sample-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/2239f02ef9b9ddda1d1793457c17c59c_sample_idx.npy
+ > loading shuffle-idx mapping from /home/linyujie/PaddleNLP/data/data/index-cache/2239f02ef9b9ddda1d1793457c17c59c_shuffle_idx.npy
+    loaded indexed file in 0.001 seconds
+    total number of samples: 630257
+    total number of epochs: 1
+[32m[2025-10-16 16:42:57,584] [    INFO][0m - Sample data for train mode.[0m
+[32m[2025-10-16 16:42:57,591] [    INFO][0m - >& A, double* x, double* b) = 0;
+
+    /**
+     * Inverts the diagonal blocks of A
+     * @returns false if not defined.
+     */
+    virtual bool solveBlocks(double**&blocks, const SparseBlockMatrix<MatrixType>& A) { (void)blocks; (void) A; return false; }
+
+
+    /**
+     * Inverts the a block pattern of A in spinv
+     * @returns false if not defined.
+     */
+    virtual bool solvePattern(SparseBlockMatrix<MatrixXd>& spinv, const std::vector<std::pair<int, int> >& blockIndices, const SparseBlockMatrix<MatrixType>& A){
+      (void) spinv;
+      (void) blockIndices;
+      (void) A;
+      return false;
+    }
+
+    //! write a debug dump of the system matrix if it is not PSD in solve
+    virtual bool writeDebug() const { return false;}
+    virtual void setWriteDebug(bool) {}
+};
+
+/**
+ * \brief Solver with faster iterating structure for the linear matrix
+ */
+template <typename MatrixType>
+class LinearSolverCCS : public LinearSolver<MatrixType>
+{
+  public:
+    LinearSolverCCS() : LinearSolver<MatrixType>(), _ccsMatrix(0) {}
+    ~LinearSolverCCS()
+    {
+      delete _ccsMatrix;
+    }
+
+  protected:
+    SparseBlockMatrixCCS<MatrixType>* _ccsMatrix;
+
+    void initMatrixStructure(const SparseBlockMatrix<MatrixType>& A)
+    {
+      delete _ccsMatrix;
+      _ccsMatrix[0m
+[32m[2025-10-16 16:42:57,635] [    INFO][0m - Sample data for valid mode.[0m
+[32m[2025-10-16 16:42:57,642] [    INFO][0m - uity);
+        }
+        break;
+      }
+    }
+    if (rc)
+      rc = m_real_curve->IsContinuous( desired_continuity, 
+                           RealCurveParameter(t), hint, 
+                           point_tolerance, d1_tolerance, d2_tolerance, 
+                           cos_angle_tolerance, curvature_tolerance );
+  }
+  return rc;
+}
+
+
+ON_BOOL32
+ON_CurveProxy::Reverse()
+{
+  if ( m_this_domain.IsIncreasing() )
+  {
+    m_bReversed = (m_bReversed)? false : true;
+	  DestroyCurveTree();
+    m_this_domain.Reverse();
+  }
+  return true;
+}
+
+ON_BOOL32 
+ON_CurveProxy::Evaluate( // returns false if unable to evaluate
+       double t,       // evaluation parameter
+       int der_count,  // number of derivatives (>=0)
+       int v_stride,   // v[] array stride (>=Dimension())
+       double* v,      // v[] array of length stride*(ndir+1)
+       int side,       // optional - determines which side to evaluate from
+                       //         0 = default
+                [0m
+[32m[2025-10-16 16:42:57,665] [    INFO][0m - Sample data for test mode.[0m
+[32m[2025-10-16 16:42:57,670] [    INFO][0m - by Minucius. After a careful study of the terrain, Hannibal devised a tactical plan which would take advantage of the aggressiveness of Minucius and the geographical features of the chosen battle site. The plan was to entice Minucius with a careful and timed maneuver into thinking that he was fighting a repeat of the skirmish he had earlier fought at Geronium, while springing a trap similar to the one Hannibal had sprung on the Romans at the Battle of Trebbia in 218 BC on the unsuspecting army of Minucius. It had been suggested that Hannibal deliberately lost the skirmish to obtain an opportunity, but that speculation seems a bit far-fetched.
+
+The bait is laid
+The ground between the Carthaginian and Roman camps was flat, treeless, and barren, with a low ridge sitting midway between the camps. There were hollows and dead patches of land in the ground behind and beside the hill where soldiers could hide without being noticed. Hannibal selected a picked body of 5,000 infantry and 500 cavalry, and ordered them to conceal themselves in groups of 200-300 in the hollows and dead ground on the night before the battle. The skill and discipline of the Carthaginians is evident through their flawless execution of this potentially hazardous operation. At dawn, a contingent of Carthaginian light infantry took position on the hill in full view of the Romans. From their vantage point, the Carthaginians on the hill could spy on the Romans, just like the spearmen guard Minucius had dislodged from another hill prior to the start of the skirmish. Unlike the previous encounter, this time Hannibal was fully prepared for the Roman response.
+
+Battle of Geronium
+Seeing the Carthaginians deployed on the hill, Minucius sent a group of velites to drive them off. In turn, Hannibal reinforced the hill with just enough soldiers to fight the Romans to a stalemate. This caused Minucius to send the Roman and Italian allied cavalry up the hill, which Hannibal immediately countered with his light Numidian cavalry and heavy Spanish and Liby[0m
+[32m[2025-10-16 16:42:57,671] [    INFO][0m - The global seed is set to 42, local seed is set to 54 and random seed is set to 42.[0m
+[32m[2025-10-16 16:42:57,692] [    INFO][0m - max_steps is given, it will override any value given in num_train_epochs[0m
+[32m[2025-10-16 16:42:57,692] [    INFO][0m - Using half precision[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - ============================================================[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m -     Training Configuration Arguments    [0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - _no_sync_in_gradient_accumulation: True[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - adam_beta1                    : 0.9[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - adam_beta2                    : 0.999[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - adam_epsilon                  : 1e-08[0m
+[35m[2025-10-16 16:42:57,711] [   DEBUG][0m - amp_custom_black_list         : None[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - amp_custom_white_list         : None[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - amp_master_grad               : False[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - auto_parallel_resume_form_hybrid_parallel: False[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - autotuner_benchmark           : False[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - bf16                          : True[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - bf16_full_eval                : False[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - ckpt_quant_stage              : O0[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - context_parallel_degree       : 1[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - count_trained_tokens          : False[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - current_device                : iluvatar_gpu:0[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - data_parallel_config          : [0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - data_parallel_degree          : 1[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - data_parallel_rank            : 0[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - dataloader_drop_last          : False[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - dataloader_num_workers        : 16[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - dataset_rank                  : 0[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - dataset_world_size            : 3[0m
+[35m[2025-10-16 16:42:57,712] [   DEBUG][0m - ddp_find_unused_parameters    : None[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - decay_steps                   : 50[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - device                        : iluvatar_gpu[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - disable_tqdm                  : True[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - distributed_dataloader        : True[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - do_eval                       : True[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - do_export                     : False[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - do_predict                    : True[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - do_train                      : True[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - enable_auto_parallel          : False[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - enable_linear_fused_grad_add  : False[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - eval_accumulation_steps       : None[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - eval_batch_size               : 1[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - eval_iters                    : 10[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - eval_steps                    : 50[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - evaluation_strategy           : IntervalStrategy.STEPS[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - expert_max_capacity           : 4294967296[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - expert_min_capacity           : 1[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - expert_parallel_degree        : 1[0m
+[35m[2025-10-16 16:42:57,713] [   DEBUG][0m - expert_tensor_parallel_degree : 1[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - flatten_param_grads           : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - force_reshard_pp              : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - fp16                          : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - fp16_full_eval                : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - fp16_opt_level                : O2[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - fuse_sequence_parallel_allreduce: False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - gradient_accumulation_steps   : 4[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - greater_is_better             : None[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - hybrid_parallel_topo_order    : pp_first[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - ignore_data_skip              : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - ignore_load_lr_and_optim      : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - ignore_save_lr_and_optim      : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - label_names                   : None[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - lazy_data_processing          : True[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - learning_rate                 : 3e-05[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - load_best_model_at_end        : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - load_sharded_model            : False[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - local_process_index           : 0[0m
+[35m[2025-10-16 16:42:57,714] [   DEBUG][0m - local_rank                    : 0[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - log_level                     : -1[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - log_level_replica             : -1[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - log_on_each_node              : True[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - logging_dir                   : /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/runs/Oct16_16-37-34_TG150-worker10[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - logging_first_step            : False[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - logging_steps                 : 1[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - logging_strategy              : IntervalStrategy.STEPS[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - logical_process_index         : 0[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - lr_end                        : 1e-07[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - lr_scheduler_type             : SchedulerType.LINEAR[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - max_evaluate_steps            : -1[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - max_grad_norm                 : 1.0[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - max_steps                     : 50[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - metric_for_best_model         : None[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - metrics_output_path           : None[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - min_learning_rate             : 3e-06[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - minimum_eval_times            : None[0m
+[35m[2025-10-16 16:42:57,715] [   DEBUG][0m - no_cuda                       : False[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - no_recompute_layers           : None[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - num_cycles                    : 0.5[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - num_train_epochs              : 1.0[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - offload_optim                 : False[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - offload_recompute_inputs      : False[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - optim                         : OptimizerNames.ADAMW[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - optimizer_name_suffix         : tp00_shard00[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - ordered_save_group_size       : 0[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - output_dir                    : /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - output_signal_dir             : /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - overwrite_output_dir          : False[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - pad_token_id                  : 0[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - past_index                    : -1[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - pdc_download_ckpt             : False[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - pdc_download_timeout          : 300[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - per_device_eval_batch_size    : 1[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - per_device_train_batch_size   : 1[0m
+[35m[2025-10-16 16:42:57,716] [   DEBUG][0m - pipeline_parallel_config      : [0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - pipeline_parallel_degree      : 1[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - pipeline_parallel_rank        : 0[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - power                         : 1.0[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - pp_recompute_interval         : 1[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - prediction_loss_only          : False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - process_index                 : 0[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - recompute                     : False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - recompute_granularity         : full[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - recompute_use_reentrant       : False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - refined_recompute             : {}[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - release_grads                 : False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - remove_unused_columns         : True[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - report_to                     : ['visualdl'][0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - resume_from_checkpoint        : None[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - run_name                      : /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - save_on_each_node             : False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - save_sharded_model            : False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - save_sharding_stage1_model_include_freeze_params: False[0m
+[35m[2025-10-16 16:42:57,717] [   DEBUG][0m - save_steps                    : 50[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - save_strategy                 : IntervalStrategy.STEPS[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - save_total_limit              : 100[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - scale_loss                    : 32768[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - seed                          : 42[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sep_parallel_degree           : 1[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sequence_parallel             : True[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sequence_parallel_config      : [0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding                      : [<ShardingOption.SHARD_OP: 'stage1'>][0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding_comm_buffer_size_MB  : -1[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding_degree               : -1[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding_parallel_config      : [0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding_parallel_degree      : 3[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding_parallel_mesh_dimension: dp[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - sharding_parallel_rank        : 0[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - should_load_dataset           : True[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - should_load_sharding_stage1_model: False[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - should_log                    : True[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - should_save                   : True[0m
+[35m[2025-10-16 16:42:57,718] [   DEBUG][0m - should_save_model_state       : True[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - should_save_model_with_tensor_fusion: False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - should_save_sharding_stage1_model: False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - skip_data_intervals           : None[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - skip_memory_metrics           : True[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - skip_profile_timer            : True[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - split_inputs_sequence_dim     : True[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - tensor_parallel_config        : [0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - tensor_parallel_degree        : 4[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - tensor_parallel_output        : True[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - tensor_parallel_rank          : 0[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - test_iters                    : 100[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - to_static                     : False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - train_batch_size              : 1[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - unified_checkpoint            : False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - unified_checkpoint_config     : [0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - use_async_save                : False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - use_expert_parallel           : False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - use_flash_attention           : False[0m
+[35m[2025-10-16 16:42:57,719] [   DEBUG][0m - use_fused_dropout_add         : False[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - use_fused_linear              : False[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - use_fused_linear_cross_entropy: False[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - use_fused_rms_norm            : False[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - use_fused_rope                : False[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - use_hybrid_parallel           : True[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - virtual_pp_degree             : 1[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - wandb_api_key                 : None[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - wandb_http_proxy              : None[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - warmup_ratio                  : 0.01[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - warmup_steps                  : 30[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - weight_decay                  : 0.01[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - weight_name_suffix            : tp00[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - world_size                    : 12[0m
+[35m[2025-10-16 16:42:57,720] [   DEBUG][0m - [0m
+[32m[2025-10-16 16:42:57,720] [    INFO][0m - Starting training from resume_from_checkpoint : None[0m
+[32m[2025-10-16 16:42:57,736] [    INFO][0m - Training using DistDataLoader.[0m
+[2025-10-16 16:42:57,744] [    INFO] tensor_parallel.py:34 - start broadcast mp parameters
+[2025-10-16 16:42:57,932] [    INFO] tensor_parallel.py:42 - start broadcast sharding parameters
+[2025-10-16 16:42:58,593] [    INFO] tensor_parallel.py:57 - mp's parameters is ready
+[2025-10-16 16:42:58,594] [    INFO] tensor_parallel.py:34 - start broadcast mp parameters
+[2025-10-16 16:42:58,597] [    INFO] tensor_parallel.py:42 - start broadcast sharding parameters
+[2025-10-16 16:42:59,106] [    INFO] tensor_parallel.py:57 - mp's parameters is ready
+[2025-10-16 16:42:59,106] [    INFO] dygraph_sharding_optimizer.py:75 - init DygraphShardingOptimizer
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/fleet/meta_optimizers/dygraph_optimizer/dygraph_sharding_optimizer.py:113: UserWarning: nccl reduce_avg requires paddle compiled with cuda and nccl>=2.10.0, please check compilation setups.
+  warnings.warn(
+[2025-10-16 16:42:59,107] [ WARNING] hybrid_parallel_optimizer.py:327 - While using ClipGradByGlobalNorm in TensorParallel, PipelineParallel or Sharding, the grad clip of original optimizer will be changed.
+[32m[2025-10-16 16:42:59,107] [    INFO][0m - [timelog] checkpoint loading time: 0.00s (2025-10-16 16:42:59) [0m
+[32m[2025-10-16 16:42:59,107] [    INFO][0m - ***** Running training *****[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Num examples = 604,807,993[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Num Epochs = 1[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Instantaneous batch size per device = 1[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Total train batch size (w. parallel, distributed & accumulation) = 12[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Gradient Accumulation steps = 4[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Total optimization steps = 50[0m
+[32m[2025-10-16 16:42:59,108] [    INFO][0m -   Total num train samples = 600[0m
+[35m[2025-10-16 16:42:59,110] [   DEBUG][0m -   Number of trainable parameters = 3,316,536,320 (per device)[0m
+[35m[2025-10-16 16:42:59,115] [   DEBUG][0m -   Number of trainable parameters = 13,266,145,280 (all devices, roughly)[0m
+W1016 16:42:59.786972 3987364 multiply_fwd_func.cc:80] got different data type, run type promotion automatically, this may cause data type been changed.
+[32m[2025-10-16 16:43:04,843] [    INFO][0m - loss: 2.13011408, learning_rate: 2e-06, global_step: 1, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.514251947402954, max_memory_allocated: 24.72020125389099, max_memory_reserved: 27.514251947402954, interval_runtime: 5.7268, interval_samples_per_second: 2.0954, interval_tokens_per_second_per_device: 89.4043, interval_hardware_tflops_per_device: 6.41, interval_steps_per_second: 0.1746, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:08,879] [    INFO][0m - loss: 1.90935385, learning_rate: 3e-06, global_step: 2, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 4.0364, interval_samples_per_second: 2.973, interval_tokens_per_second_per_device: 126.8466, interval_hardware_tflops_per_device: 9.1, interval_steps_per_second: 0.2477, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:12,820] [    INFO][0m - loss: 2.09059381, learning_rate: 4e-06, global_step: 3, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9409, interval_samples_per_second: 3.045, interval_tokens_per_second_per_device: 129.9181, interval_hardware_tflops_per_device: 9.32, interval_steps_per_second: 0.2537, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:16,735] [    INFO][0m - loss: 2.1390686, learning_rate: 5e-06, global_step: 4, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9147, interval_samples_per_second: 3.0654, interval_tokens_per_second_per_device: 130.7907, interval_hardware_tflops_per_device: 9.38, interval_steps_per_second: 0.2555, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:20,767] [    INFO][0m - loss: 1.93491781, learning_rate: 6e-06, global_step: 5, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 4.0326, interval_samples_per_second: 2.9758, interval_tokens_per_second_per_device: 126.9656, interval_hardware_tflops_per_device: 9.11, interval_steps_per_second: 0.248, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:24,800] [    INFO][0m - loss: 2.12106228, learning_rate: 7e-06, global_step: 6, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 4.0323, interval_samples_per_second: 2.9759, interval_tokens_per_second_per_device: 126.9737, interval_hardware_tflops_per_device: 9.11, interval_steps_per_second: 0.248, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:28,797] [    INFO][0m - loss: 2.068156, learning_rate: 8e-06, global_step: 7, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9971, interval_samples_per_second: 3.0022, interval_tokens_per_second_per_device: 128.0924, interval_hardware_tflops_per_device: 9.19, interval_steps_per_second: 0.2502, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:32,720] [    INFO][0m - loss: 2.20670509, learning_rate: 9e-06, global_step: 8, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9227, interval_samples_per_second: 3.0591, interval_tokens_per_second_per_device: 130.5236, interval_hardware_tflops_per_device: 9.36, interval_steps_per_second: 0.2549, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:36,681] [    INFO][0m - loss: 1.8650043, learning_rate: 1e-05, global_step: 9, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9616, interval_samples_per_second: 3.0291, interval_tokens_per_second_per_device: 129.2423, interval_hardware_tflops_per_device: 9.27, interval_steps_per_second: 0.2524, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:40,603] [    INFO][0m - loss: 1.98978901, learning_rate: 1.1e-05, global_step: 10, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9215, interval_samples_per_second: 3.06, interval_tokens_per_second_per_device: 130.5611, interval_hardware_tflops_per_device: 9.37, interval_steps_per_second: 0.255, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:44,514] [    INFO][0m - loss: 1.88255823, learning_rate: 1.2e-05, global_step: 11, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9108, interval_samples_per_second: 3.0684, interval_tokens_per_second_per_device: 130.9204, interval_hardware_tflops_per_device: 9.39, interval_steps_per_second: 0.2557, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:48,451] [    INFO][0m - loss: 2.08103991, learning_rate: 1.3e-05, global_step: 12, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9376, interval_samples_per_second: 3.0475, interval_tokens_per_second_per_device: 130.0283, interval_hardware_tflops_per_device: 9.33, interval_steps_per_second: 0.254, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:52,311] [    INFO][0m - loss: 1.5317359, learning_rate: 1.4e-05, global_step: 13, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8595, interval_samples_per_second: 3.1092, interval_tokens_per_second_per_device: 132.6613, interval_hardware_tflops_per_device: 9.52, interval_steps_per_second: 0.2591, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:43:56,200] [    INFO][0m - loss: 2.14178467, learning_rate: 1.5e-05, global_step: 14, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8888, interval_samples_per_second: 3.0858, interval_tokens_per_second_per_device: 131.6593, interval_hardware_tflops_per_device: 9.45, interval_steps_per_second: 0.2571, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:00,068] [    INFO][0m - loss: 1.83344936, learning_rate: 1.6e-05, global_step: 15, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8684, interval_samples_per_second: 3.1021, interval_tokens_per_second_per_device: 132.3545, interval_hardware_tflops_per_device: 9.5, interval_steps_per_second: 0.2585, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:03,901] [    INFO][0m - loss: 1.94727039, learning_rate: 1.7e-05, global_step: 16, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8336, interval_samples_per_second: 3.1303, interval_tokens_per_second_per_device: 133.5574, interval_hardware_tflops_per_device: 9.58, interval_steps_per_second: 0.2609, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:07,963] [    INFO][0m - loss: 2.57599545, learning_rate: 1.8e-05, global_step: 17, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 4.0614, interval_samples_per_second: 2.9546, interval_tokens_per_second_per_device: 126.0648, interval_hardware_tflops_per_device: 9.04, interval_steps_per_second: 0.2462, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:11,862] [    INFO][0m - loss: 2.69767356, learning_rate: 1.9e-05, global_step: 18, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8991, interval_samples_per_second: 3.0776, interval_tokens_per_second_per_device: 131.3125, interval_hardware_tflops_per_device: 9.42, interval_steps_per_second: 0.2565, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:15,747] [    INFO][0m - loss: 2.9009347, learning_rate: 2e-05, global_step: 19, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8849, interval_samples_per_second: 3.0889, interval_tokens_per_second_per_device: 131.7913, interval_hardware_tflops_per_device: 9.46, interval_steps_per_second: 0.2574, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:19,731] [    INFO][0m - loss: 3.59000254, learning_rate: 2.1e-05, global_step: 20, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9841, interval_samples_per_second: 3.012, interval_tokens_per_second_per_device: 128.511, interval_hardware_tflops_per_device: 9.22, interval_steps_per_second: 0.251, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:23,698] [    INFO][0m - loss: 4.20022535, learning_rate: 2.2e-05, global_step: 21, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9672, interval_samples_per_second: 3.0248, interval_tokens_per_second_per_device: 129.0573, interval_hardware_tflops_per_device: 9.26, interval_steps_per_second: 0.2521, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:27,614] [    INFO][0m - loss: 5.07917643, learning_rate: 2.3e-05, global_step: 22, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9153, interval_samples_per_second: 3.0649, interval_tokens_per_second_per_device: 130.7679, interval_hardware_tflops_per_device: 9.38, interval_steps_per_second: 0.2554, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:31,476] [    INFO][0m - loss: 6.21758318, learning_rate: 2.4e-05, global_step: 23, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8625, interval_samples_per_second: 3.1068, interval_tokens_per_second_per_device: 132.5551, interval_hardware_tflops_per_device: 9.51, interval_steps_per_second: 0.2589, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:35,357] [    INFO][0m - loss: 8.06717587, learning_rate: 2.5e-05, global_step: 24, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8804, interval_samples_per_second: 3.0925, interval_tokens_per_second_per_device: 131.9456, interval_hardware_tflops_per_device: 9.47, interval_steps_per_second: 0.2577, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:39,254] [    INFO][0m - loss: 7.05570459, learning_rate: 2.6e-05, global_step: 25, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8976, interval_samples_per_second: 3.0789, interval_tokens_per_second_per_device: 131.3644, interval_hardware_tflops_per_device: 9.42, interval_steps_per_second: 0.2566, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:43,217] [    INFO][0m - loss: 13.35272408, learning_rate: 2.7e-05, global_step: 26, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9629, interval_samples_per_second: 3.0281, interval_tokens_per_second_per_device: 129.1985, interval_hardware_tflops_per_device: 9.27, interval_steps_per_second: 0.2523, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:47,141] [    INFO][0m - loss: 15.94653797, learning_rate: 2.8e-05, global_step: 27, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9242, interval_samples_per_second: 3.058, interval_tokens_per_second_per_device: 130.4734, interval_hardware_tflops_per_device: 9.36, interval_steps_per_second: 0.2548, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:51,041] [    INFO][0m - loss: 14.84300613, learning_rate: 2.9e-05, global_step: 28, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8998, interval_samples_per_second: 3.0771, interval_tokens_per_second_per_device: 131.2898, interval_hardware_tflops_per_device: 9.42, interval_steps_per_second: 0.2564, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:54,953] [    INFO][0m - loss: 16.91749382, learning_rate: 3e-05, global_step: 29, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9117, interval_samples_per_second: 3.0677, interval_tokens_per_second_per_device: 130.89, interval_hardware_tflops_per_device: 9.39, interval_steps_per_second: 0.2556, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:44:58,821] [    INFO][0m - loss: 16.12481689, learning_rate: 2.865e-05, global_step: 30, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8679, interval_samples_per_second: 3.1024, interval_tokens_per_second_per_device: 132.3705, interval_hardware_tflops_per_device: 9.5, interval_steps_per_second: 0.2585, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:02,706] [    INFO][0m - loss: 14.67351627, learning_rate: 2.73e-05, global_step: 31, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8854, interval_samples_per_second: 3.0885, interval_tokens_per_second_per_device: 131.7757, interval_hardware_tflops_per_device: 9.45, interval_steps_per_second: 0.2574, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:06,697] [    INFO][0m - loss: 13.77594662, learning_rate: 2.595e-05, global_step: 32, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9904, interval_samples_per_second: 3.0072, interval_tokens_per_second_per_device: 128.3083, interval_hardware_tflops_per_device: 9.21, interval_steps_per_second: 0.2506, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:10,633] [    INFO][0m - loss: 15.67476654, learning_rate: 2.46e-05, global_step: 33, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9368, interval_samples_per_second: 3.0482, interval_tokens_per_second_per_device: 130.0553, interval_hardware_tflops_per_device: 9.33, interval_steps_per_second: 0.254, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:14,525] [    INFO][0m - loss: 13.6130619, learning_rate: 2.325e-05, global_step: 34, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.892, interval_samples_per_second: 3.0832, interval_tokens_per_second_per_device: 131.5513, interval_hardware_tflops_per_device: 9.44, interval_steps_per_second: 0.2569, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:18,433] [    INFO][0m - loss: 13.70142746, learning_rate: 2.19e-05, global_step: 35, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9081, interval_samples_per_second: 3.0706, interval_tokens_per_second_per_device: 131.0115, interval_hardware_tflops_per_device: 9.4, interval_steps_per_second: 0.2559, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:22,326] [    INFO][0m - loss: 12.23380852, learning_rate: 2.055e-05, global_step: 36, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8925, interval_samples_per_second: 3.0828, interval_tokens_per_second_per_device: 131.5334, interval_hardware_tflops_per_device: 9.44, interval_steps_per_second: 0.2569, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:26,267] [    INFO][0m - loss: 14.15245819, learning_rate: 1.92e-05, global_step: 37, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9406, interval_samples_per_second: 3.0453, interval_tokens_per_second_per_device: 129.931, interval_hardware_tflops_per_device: 9.32, interval_steps_per_second: 0.2538, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:30,183] [    INFO][0m - loss: 14.34562778, learning_rate: 1.785e-05, global_step: 38, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9166, interval_samples_per_second: 3.0639, interval_tokens_per_second_per_device: 130.7257, interval_hardware_tflops_per_device: 9.38, interval_steps_per_second: 0.2553, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:34,043] [    INFO][0m - loss: 15.50149536, learning_rate: 1.65e-05, global_step: 39, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8601, interval_samples_per_second: 3.1088, interval_tokens_per_second_per_device: 132.6406, interval_hardware_tflops_per_device: 9.52, interval_steps_per_second: 0.2591, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:37,938] [    INFO][0m - loss: 14.14130402, learning_rate: 1.515e-05, global_step: 40, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.895, interval_samples_per_second: 3.0809, interval_tokens_per_second_per_device: 131.4497, interval_hardware_tflops_per_device: 9.43, interval_steps_per_second: 0.2567, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:41,774] [    INFO][0m - loss: 15.91306305, learning_rate: 1.38e-05, global_step: 41, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8358, interval_samples_per_second: 3.1284, interval_tokens_per_second_per_device: 133.4788, interval_hardware_tflops_per_device: 9.58, interval_steps_per_second: 0.2607, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:45,664] [    INFO][0m - loss: 16.32378387, learning_rate: 1.245e-05, global_step: 42, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8899, interval_samples_per_second: 3.0849, interval_tokens_per_second_per_device: 131.6218, interval_hardware_tflops_per_device: 9.44, interval_steps_per_second: 0.2571, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:49,618] [    INFO][0m - loss: 15.75319862, learning_rate: 1.11e-05, global_step: 43, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9542, interval_samples_per_second: 3.0347, interval_tokens_per_second_per_device: 129.4821, interval_hardware_tflops_per_device: 9.29, interval_steps_per_second: 0.2529, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:53,522] [    INFO][0m - loss: 14.79111099, learning_rate: 9.75e-06, global_step: 44, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.904, interval_samples_per_second: 3.0738, interval_tokens_per_second_per_device: 131.1478, interval_hardware_tflops_per_device: 9.41, interval_steps_per_second: 0.2561, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:45:57,415] [    INFO][0m - loss: 13.88101101, learning_rate: 8.4e-06, global_step: 45, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.8923, interval_samples_per_second: 3.083, interval_tokens_per_second_per_device: 131.5431, interval_hardware_tflops_per_device: 9.44, interval_steps_per_second: 0.2569, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:01,344] [    INFO][0m - loss: 13.09990501, learning_rate: 7.05e-06, global_step: 46, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9298, interval_samples_per_second: 3.0536, interval_tokens_per_second_per_device: 130.2864, interval_hardware_tflops_per_device: 9.35, interval_steps_per_second: 0.2545, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:05,262] [    INFO][0m - loss: 13.91909981, learning_rate: 5.7e-06, global_step: 47, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.918, interval_samples_per_second: 3.0628, interval_tokens_per_second_per_device: 130.6801, interval_hardware_tflops_per_device: 9.38, interval_steps_per_second: 0.2552, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:09,347] [    INFO][0m - loss: 13.87151623, learning_rate: 4.35e-06, global_step: 48, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 4.0849, interval_samples_per_second: 2.9376, interval_tokens_per_second_per_device: 125.3392, interval_hardware_tflops_per_device: 8.99, interval_steps_per_second: 0.2448, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:13,367] [    INFO][0m - loss: 14.10928059, learning_rate: 3e-06, global_step: 49, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 4.0195, interval_samples_per_second: 2.9855, interval_tokens_per_second_per_device: 127.3796, interval_hardware_tflops_per_device: 9.14, interval_steps_per_second: 0.2488, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:17,317] [    INFO][0m - loss: 14.38679886, learning_rate: 3e-06, global_step: 50, current_memory_allocated: 24.720198392868042, current_memory_reserved: 27.972015619277954, max_memory_allocated: 27.541892290115356, max_memory_reserved: 27.972015619277954, interval_runtime: 3.9498, interval_samples_per_second: 3.0382, interval_tokens_per_second_per_device: 129.6281, interval_hardware_tflops_per_device: 9.3, interval_steps_per_second: 0.2532, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:17,318] [    INFO][0m - Eval using DistDataLoader.[0m
+[32m[2025-10-16 16:46:17,319] [    INFO][0m - ***** Running Evaluation *****[0m
+[32m[2025-10-16 16:46:17,319] [    INFO][0m -   Num examples = 31756557[0m
+[32m[2025-10-16 16:46:17,319] [    INFO][0m -   Total prediction steps = 10[0m
+[32m[2025-10-16 16:46:17,319] [    INFO][0m -   Pre device batch size = 1[0m
+[32m[2025-10-16 16:46:17,319] [    INFO][0m -   Total Batch size = 3[0m
+[32m[2025-10-16 16:46:21,427] [    INFO][0m - eval_loss: 14.754687309265137, eval_runtime: 4.1081, eval_samples_per_second: 7.3026, eval_steps_per_second: 0.7303, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:46:21,428] [    INFO][0m - Saving model checkpoint to /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/checkpoint-50[0m
+[32m[2025-10-16 16:46:21,430] [    INFO][0m - tokenizer config file saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/checkpoint-50/tokenizer_config.json[0m
+[32m[2025-10-16 16:46:21,430] [    INFO][0m - Special tokens file saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/checkpoint-50/special_tokens_map.json[0m
+[32m[2025-10-16 16:46:21,448] [    INFO][0m - Configuration saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/checkpoint-50/config.json[0m
+[32m[2025-10-16 16:46:21,450] [    INFO][0m - Configuration saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/checkpoint-50/generation_config.json[0m
+[32m[2025-10-16 16:46:38,157] [    INFO][0m - Model weights saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/checkpoint-50/model_state.tp00.pdparams[0m
+[32m[2025-10-16 16:46:38,540] [    INFO][0m - Saving optimizer files.[0m
+[32m[2025-10-16 16:54:10,808] [    INFO][0m - [timelog] checkpoint saving time: 469.38s (2025-10-16 16:54:10) [0m
+[32m[2025-10-16 16:54:10,808] [    INFO][0m - 
+Training completed. 
+[0m
+[32m[2025-10-16 16:54:10,913] [    INFO][0m - train_runtime: 671.6934, train_samples_per_second: 0.8933, train_steps_per_second: 0.0744, train_loss: 8.786076691150665, progress_or_epoch: 0.0[0m
+[32m[2025-10-16 16:54:10,914] [    INFO][0m - Saving model checkpoint to /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts[0m
+[32m[2025-10-16 16:54:10,915] [    INFO][0m - tokenizer config file saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/tokenizer_config.json[0m
+[32m[2025-10-16 16:54:10,915] [    INFO][0m - Special tokens file saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/special_tokens_map.json[0m
+[32m[2025-10-16 16:54:10,985] [    INFO][0m - Configuration saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/config.json[0m
+[32m[2025-10-16 16:54:10,987] [    INFO][0m - Configuration saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/generation_config.json[0m
+[32m[2025-10-16 16:54:24,037] [    INFO][0m - Model weights saved in /data/linyujie/PaddleNLP/postpretrain/baichuan13b_ts/model_state.tp00.pdparams[0m
+[32m[2025-10-16 16:54:24,038] [    INFO][0m - ***** train metrics *****[0m
+[32m[2025-10-16 16:54:24,038] [    INFO][0m -   progress_or_epoch        =        0.0[0m
+[32m[2025-10-16 16:54:24,038] [    INFO][0m -   train_loss               =     8.7861[0m
+[32m[2025-10-16 16:54:24,038] [    INFO][0m -   train_runtime            = 0:11:11.69[0m
+[32m[2025-10-16 16:54:24,038] [    INFO][0m -   train_samples_per_second =     0.8933[0m
+[32m[2025-10-16 16:54:24,038] [    INFO][0m -   train_steps_per_second   =     0.0744[0m
+[32m[2025-10-16 16:54:25,006] [    INFO][0m - Test using DistDataLoader.[0m
+[32m[2025-10-16 16:54:25,006] [    INFO][0m - ***** Running Prediction *****[0m
+[32m[2025-10-16 16:54:25,006] [    INFO][0m -   Num examples = 630256[0m
+[32m[2025-10-16 16:54:25,006] [    INFO][0m -   Total prediction steps = 210085[0m
+[32m[2025-10-16 16:54:25,006] [    INFO][0m -   Pre device batch size = 1[0m
+[32m[2025-10-16 16:54:25,006] [    INFO][0m -   Total Batch size = 3[0m

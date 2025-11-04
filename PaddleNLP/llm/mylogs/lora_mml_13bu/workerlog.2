@@ -1,0 +1,225 @@
+I0928 06:28:57.579638 1182081 init.cc:238] ENV [CUSTOM_DEVICE_ROOT]=/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device
+I0928 06:28:57.579672 1182081 init.cc:146] Try loading custom device libs from: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 06:28:57.691498 1182081 custom_device_load.cc:51] Succeed in loading custom runtime in lib: /root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so
+I0928 06:28:57.691526 1182081 custom_device_load.cc:58] Skipped lib [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device/libpaddle-iluvatar-gpu.so]: no custom engine Plugin symbol in this lib.
+I0928 06:28:57.695187 1182081 custom_kernel.cc:68] Succeed in loading 314 custom kernel(s) from loaded lib(s), will be used like native ones.
+I0928 06:28:57.695346 1182081 init.cc:158] Finished in LoadCustomDevice with libs_path: [/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle_custom_device]
+I0928 06:28:57.695364 1182081 init.cc:244] CustomDevice: iluvatar_gpu, visible devices count: 1
+/usr/local/corex-4.3.0.20250616/lib64/python3/dist-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[33m[2025-09-28 06:28:59,753] [ WARNING][0m - sharding_parallel_degree=1 means no sharding, please set sharding to empty![0m
+[2025-09-28 06:28:59,753] [    INFO] distributed_strategy.py:333 - distributed strategy initialized
+======================= Modified FLAGS detected =======================
+FLAGS(name='FLAGS_enable_pir_in_executor', current_value=True, default_value=False)
+=======================================================================
+I0928 06:28:59.754438 1182081 tcp_utils.cc:111] Retry to connect to 10.1.114.10:38220 while the server is not yet listening.
+I0928 06:29:02.754616 1182081 tcp_utils.cc:134] Successfully connected to 10.1.114.10:38220
+[2025-09-28 06:29:02,772] [    INFO] topology.py:525 - Total 4 pipe comm group(s) create successfully!
+/root/anaconda3/envs/paddle/lib/python3.10/site-packages/paddle/distributed/communication/group.py:145: UserWarning: Current global rank 2 is not in group _default_pg12
+  warnings.warn(
+[2025-09-28 06:29:02,788] [    INFO] topology.py:525 - Total 4 data comm group(s) create successfully!
+[2025-09-28 06:29:02,788] [    INFO] topology.py:525 - Total 1 model comm group(s) create successfully!
+[2025-09-28 06:29:02,788] [    INFO] topology.py:525 - Total 4 sharding comm group(s) create successfully!
+[2025-09-28 06:29:02,788] [    INFO] topology.py:439 - HybridParallelInfo: rank_id: 2, mp_degree: 4, sharding_degree: 1, pp_degree: 1, dp_degree: 1, sep_degree: 1, mp_group: [0, 1, 2, 3],  sharding_group: [2], pp_group: [2], dp_group: [2], sep:group: None, check/clip group: [0, 1, 2, 3]
+[32m[2025-09-28 06:29:02,789] [    INFO][0m -     +==============================================================================+
+    |                                                                              |
+    |                         DistributedStrategy Overview                         |
+    |                                                                              |
+    +==============================================================================+
+    |                        a_sync=True <-> a_sync_configs                        |
+    +------------------------------------------------------------------------------+
+    |                               k_steps                    -1                  |
+    |                     max_merge_var_num                    1                   |
+    |                       send_queue_size                    16                  |
+    |               independent_recv_thread                  False                 |
+    |         min_send_grad_num_before_recv                    1                   |
+    |                      thread_pool_size                    1                   |
+    |                       send_wait_times                    1                   |
+    |               runtime_split_send_recv                  False                 |
+    |                        launch_barrier                   True                 |
+    |             heter_worker_device_guard                   cpu                  |
+    |                        lr_decay_steps                    10                  |
+    |                            use_ps_gpu                    0                   |
+    |                         use_gpu_graph                    0                   |
+    +==============================================================================+
+    |                    Environment Flags, Communication Flags                    |
+    +------------------------------------------------------------------------------+
+    |                                  mode                    1                   |
+    |                               elastic                  False                 |
+    |                                  auto                  False                 |
+    |                   sync_nccl_allreduce                   True                 |
+    |                         nccl_comm_num                    1                   |
+    |            use_hierarchical_allreduce                  False                 |
+    |   hierarchical_allreduce_inter_nranks                    1                   |
+    |                       sync_batch_norm                  False                 |
+    |                   fuse_all_reduce_ops                   True                 |
+    |                  fuse_grad_size_in_MB                    32                  |
+    |              fuse_grad_size_in_TFLOPS                   50.0                 |
+    |               cudnn_exhaustive_search                  False                 |
+    |             conv_workspace_size_limit                   512                  |
+    |    cudnn_batchnorm_spatial_persistent                  False                 |
+    |                        fp16_allreduce                  False                 |
+    |               last_comm_group_size_MB                   1.0                  |
+    |                find_unused_parameters                  False                 |
+    |            without_graph_optimization                   True                 |
+    |                 fuse_grad_size_in_num                    8                   |
+    |                 calc_comm_same_stream                  False                 |
+    |                                   asp                  False                 |
+    |                       fuse_grad_merge                  False                 |
+    |                             semi_auto                  False                 |
+    |                            adam_d2sum                  False                 |
+    |                           auto_search                  False                 |
+    |                        heter_ccl_mode                  False                 |
+    |                         is_fl_ps_mode                  False                 |
+    |                      with_coordinator                  False                 |
+    |                            split_data                   True                 |
+    |                  downpour_table_param                    []                  |
+    |                       fs_client_param                                        |
+    +==============================================================================+
+    |                                Build Strategy                                |
+    +------------------------------------------------------------------------------+
+    |              fuse_elewise_add_act_ops                  False                 |
+    |                       fuse_bn_act_ops                  False                 |
+    |              fuse_relu_depthwise_conv                  False                 |
+    |                    fuse_broadcast_ops                  False                 |
+    |                fuse_all_optimizer_ops                  False                 |
+    |                        enable_inplace                  False                 |
+    |     enable_backward_optimizer_op_deps                   True                 |
+    |                 cache_runtime_context                  False                 |
+    |                   fuse_bn_add_act_ops                   True                 |
+    |                    enable_auto_fusion                  False                 |
+    |                          enable_addto                  False                 |
+    |              allow_cuda_graph_capture                  False                 |
+    |                       reduce_strategy                    0                   |
+    |                    fuse_gemm_epilogue                  False                 |
+    |                   debug_graphviz_path                                        |
+    |                       fused_attention                  False                 |
+    |                     fused_feedforward                  False                 |
+    |            fuse_dot_product_attention                  False                 |
+    |                          fuse_resunit                  False                 |
+    +==============================================================================+
+[0m
+[32m[2025-09-28 06:29:02,789] [    INFO][0m - The default value for the training argument `--report_to` will change in v5 (from all installed integrations to none). In v5, you will need to use `--report_to all` to get the same behavior as now. You should start updating your code and make this info disappear :-).[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m -      Model Configuration Arguments      [0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - aistudio_repo_id              : None[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - aistudio_repo_license         : Apache License 2.0[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - aistudio_repo_private         : True[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - aistudio_token                : None[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - attention_probs_dropout_prob  : 0.1[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - continue_training             : True[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - flash_mask                    : False[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - from_aistudio                 : False[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - fuse_attention_ffn            : None[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - fuse_attention_qkv            : None[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - hidden_dropout_prob           : 0.1[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - lokr                          : False[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - lokr_dim                      : 8[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - lokr_path                     : None[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - lora                          : True[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - lora_path                     : None[0m
+[35m[2025-09-28 06:29:02,790] [   DEBUG][0m - lora_plus_scale               : 1.0[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - lora_rank                     : 8[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - lora_use_mixer                : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - model_name_or_path            : baichuan-inc/Baichuan-13B-Base[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - neftune                       : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - neftune_noise_alpha           : 5.0[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - num_prefix_tokens             : 128[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - pissa                         : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - prefix_path                   : None[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - prefix_tuning                 : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - reft                          : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - rope_scaling_factor           : 1.0[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - rslora                        : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - save_to_aistudio              : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - strategy_name                 : None[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - strategy_type                 : None[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - tokenizer_name_or_path        : None[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - use_fast_layer_norm           : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - use_long_sequence_strategies  : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - use_mora                      : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - use_quick_lora                : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - vera                          : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - vera_rank                     : 8[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - weight_blocksize              : 64[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - weight_double_quant           : False[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - weight_double_quant_block_size: 256[0m
+[35m[2025-09-28 06:29:02,791] [   DEBUG][0m - weight_quantize_algo          : None[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - [0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m -       Data Configuration Arguments      [0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - autoregressive                : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - chat_template                 : None[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - dataset_name_or_path          : /home/linyujie/data_dir/mmlu/lora_train[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - eval_with_do_generation       : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - greedy_zero_padding           : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - lazy                          : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - max_length                    : 2048[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - pad_to_max_length             : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - pad_to_multiple_of            : None[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - save_generation_output        : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - src_length                    : 1024[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - task_name                     : None[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - use_pose_convert              : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - zero_padding                  : False[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - [0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - ============================================================[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m -    Generation Configuration Arguments   [0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - paddle commit id              : 0cd8342db88f96ef57398e888b050b5077ae6e73[0m
+[35m[2025-09-28 06:29:02,792] [   DEBUG][0m - paddlenlp commit id           : a286abc1063e516ed56b746fcca33bedce5fcef3[0m
+[35m[2025-09-28 06:29:02,793] [   DEBUG][0m - top_k                         : 1[0m
+[35m[2025-09-28 06:29:02,793] [   DEBUG][0m - top_p                         : 1.0[0m
+[35m[2025-09-28 06:29:02,793] [   DEBUG][0m - [0m
+[32m[2025-09-28 06:29:02,795] [    INFO][0m - The global seed is set to 42, local seed is set to 48 and random seed is set to 42.[0m
+[33m[2025-09-28 06:29:02,795] [ WARNING][0m - Process rank: 2, device: iluvatar_gpu, world_size: 4, distributed training: True, 16-bits training: True[0m
+[32m[2025-09-28 06:29:02,795] [    INFO][0m - Loading configuration file /root/.paddlenlp/models/baichuan-inc/Baichuan-13B-Base/config.json[0m
+[32m[2025-09-28 06:29:02,796] [    INFO][0m - Final model config: LlamaConfig {
+  "_from_model_config": true,
+  "alibi": true,
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "bos_token_id": 1,
+  "dpo_config": null,
+  "dtype": "float16",
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 5120,
+  "immediate_clear_past_key_value": false,
+  "initializer_range": 0.02,
+  "intermediate_size": 13696,
+  "long_sequence_init_args": {},
+  "long_sequence_strategy_name": null,
+  "long_sequence_strategy_type": null,
+  "max_position_embeddings": 4096,
+  "model_type": "llama",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 40,
+  "pad_token_id": 0,
+  "paddlenlp_version": "3.0.0b4",
+  "refined_recompute": {},
+  "rms_norm_eps": 1e-06,
+  "rope_scaling_factor": 1.0,
+  "rope_scaling_type": null,
+  "rope_theta": 10000.0,
+  "seq_length": 2048,
+  "tensor_parallel_degree": 4,
+  "tensor_parallel_output": false,
+  "tensor_parallel_rank": 2,
+  "tie_word_embeddings": false,
+  "use_fast_layer_norm": false,
+  "use_flash_attention_for_generation": false,
+  "use_last_token_for_generation": false,
+  "use_long_sequence_strategies": false,
+  "vocab_size": 64000
+}
+[0m
+[32m[2025-09-28 06:29:02,796] [    INFO][0m - Creating model[0m
+[32m[2025-09-28 06:29:02,796] [    INFO][0m - We are using <class 'paddlenlp.transformers.llama.modeling.LlamaForCausalLM'> to load 'baichuan-inc/Baichuan-13B-Base'.[0m
